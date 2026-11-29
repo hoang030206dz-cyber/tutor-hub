@@ -548,10 +548,16 @@
               <span>Bảng Phấn</span>
             </button>
 
-            <!-- Export Page Capture -->
-            <button onclick="LiveTeaching.exportPageImage()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs active:scale-95 cursor-pointer" title="Lưu lại trang bài giảng kèm chữ viết để gửi cho học sinh">
-              <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-              <span class="hidden sm:inline">Lưu Bài Giảng</span>
+            <!-- Save File PDF (with Handwriting) -->
+            <button onclick="LiveTeaching.exportFullPdf()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm active:scale-95 cursor-pointer transition-all" title="Lưu và tải toàn bộ file PDF kèm đầy đủ chữ viết & bài giải (Ctrl+S)">
+              <i data-lucide="file-down" class="w-4 h-4"></i>
+              <span>Lưu File PDF</span>
+            </button>
+
+            <!-- Save Current Page Image for Zalo -->
+            <button onclick="LiveTeaching.exportPageImage()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm active:scale-95 cursor-pointer transition-all" title="Lưu ảnh trang hiện tại kèm chữ viết (gửi nhanh qua Zalo)">
+              <i data-lucide="image" class="w-3.5 h-3.5"></i>
+              <span class="hidden md:inline">Lưu Ảnh Trang</span>
             </button>
 
             <!-- Fullscreen -->
@@ -710,6 +716,12 @@
                     <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
+
+                <!-- Quick Save PDF Button on Toolbar -->
+                <button onclick="LiveTeaching.exportFullPdf()" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1 cursor-pointer transition-all shadow-xs" title="Lưu file PDF có chữ viết (Ctrl+S)">
+                  <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+                  <span>Lưu PDF</span>
+                </button>
               </div>
             </div>
 
@@ -1632,15 +1644,16 @@
     </div>
   </footer>
 
-  <!-- PDF.js for Online Teaching & Annotations (Zero-CORS offline & file:/// compatible) -->
+  <!-- PDF.js & jsPDF for Online Teaching & Annotations (Zero-CORS offline & file:/// compatible) -->
   <script src="libs/pdfjs/pdf.worker.min.js"></script>
   <script src="libs/pdfjs/pdf.min.js"></script>
+  <script src="libs/jspdf.umd.min.js"></script>
   <script>
     if (window.pdfjsLib && window.pdfjsWorker) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = '';
     }
   </script>
-  <script src="live_teaching.js?v=20261129_02"></script>
-  <script src="app.js?v=20261129_02"></script>
+  <script src="live_teaching.js?v=20261129_03"></script>
+  <script src="app.js?v=20261129_03"></script>
 </body>
 </html>

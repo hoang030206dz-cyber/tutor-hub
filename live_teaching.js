@@ -989,6 +989,36 @@ const LiveTeaching = {
     });
   },
 
+  // Save Annotations to LocalStorage for persistence
+  saveAnnotationsToStorage() {
+    if (!this.currentDoc) return;
+    const docKey = this.currentDoc.id || this.currentDoc.path || this.currentDoc.title || this.mode;
+    if (!docKey) return;
+    try {
+      localStorage.setItem('tutorhub_annotations_' + docKey, JSON.stringify(this.annotations));
+    } catch (e) {
+      console.warn('LocalStorage save failed:', e);
+    }
+  },
+
+  // Load Annotations from LocalStorage
+  loadAnnotationsFromStorage() {
+    if (!this.currentDoc) return false;
+    const docKey = this.currentDoc.id || this.currentDoc.path || this.currentDoc.title || this.mode;
+    if (!docKey) return false;
+    try {
+      const saved = localStorage.getItem('tutorhub_annotations_' + docKey);
+      if (saved) {
+        this.annotations = JSON.parse(saved) || {};
+        return Object.keys(this.annotations).some(k => this.annotations[k]?.length > 0);
+      }
+    } catch (e) {
+      console.warn('LocalStorage load failed:', e);
+    }
+    this.annotations = {};
+    return false;
+  },
+
   // Open Document (From path or arrayBuffer or docId)
   async openDocument(docPath, docTitle, fileBuffer = null, docId = null) {
     this.mode = 'pdf';
@@ -999,11 +1029,11 @@ const LiveTeaching = {
       this.elements.currentDocTitle.title = docTitle;
     }
 
-    // Reset pagination
+    // Reset pagination & stacks
     this.currentPage = 1;
-    this.annotations = {};
     this.undoStacks = {};
     this.redoStacks = {};
+    const hasNotes = this.loadAnnotationsFromStorage();
 
     try {
       if (typeof pdfjsLib === 'undefined') {
@@ -1045,7 +1075,11 @@ const LiveTeaching = {
       }
 
       await this.renderPage(1);
-      this.showToast(`📖 Đã mở: ${docTitle} (${this.totalPages} trang)`, 'success');
+      if (hasNotes) {
+        this.showToast(`📖 Đã mở: ${docTitle} (Đã khôi phục chữ viết cũ)`, 'success', 3500);
+      } else {
+        this.showToast(`📖 Đã mở: ${docTitle} (${this.totalPages} trang)`, 'success');
+      }
       this.renderCatalog(this.elements.chapterFilter?.value || 'all', this.elements.searchInput?.value || '');
     } catch (err) {
       console.warn('PDF Load Warning:', err);
@@ -1434,6 +1468,7 @@ const LiveTeaching = {
 
         // Clear redo stack on new action
         this.redoStacks[this.currentPage] = [];
+        this.saveAnnotationsToStorage();
         this.redrawAnnotations();
       }
     };
@@ -1482,6 +1517,7 @@ const LiveTeaching = {
 
     if (newStrokes.length !== strokes.length) {
       this.annotations[this.currentPage] = newStrokes;
+      this.saveAnnotationsToStorage();
       this.redrawAnnotations();
     }
   },
@@ -1506,6 +1542,7 @@ const LiveTeaching = {
         color: this.currentColor,
         fontSize: Math.max(14, this.currentWidth * 4)
       });
+      this.saveAnnotationsToStorage();
       this.redrawAnnotations();
     }
   },
@@ -1585,6 +1622,7 @@ const LiveTeaching = {
       if (!this.redoStacks[this.currentPage]) this.redoStacks[this.currentPage] = [];
       const popped = strokes.pop();
       this.redoStacks[this.currentPage].push(popped);
+      this.saveAnnotationsToStorage();
       this.redrawAnnotations();
     }
   },
@@ -1595,6 +1633,7 @@ const LiveTeaching = {
       const restored = redoStack.pop();
       if (!this.annotations[this.currentPage]) this.annotations[this.currentPage] = [];
       this.annotations[this.currentPage].push(restored);
+      this.saveAnnotationsToStorage();
       this.redrawAnnotations();
     }
   },
@@ -1603,8 +1642,100 @@ const LiveTeaching = {
     if (confirm('Xóa toàn bộ nét vẽ và ghi chú trên trang này?')) {
       this.annotations[this.currentPage] = [];
       this.redoStacks[this.currentPage] = [];
+      this.saveAnnotationsToStorage();
       this.redrawAnnotations();
       this.showToast('Đã xóa nét vẽ trên trang hiện tại', 'info');
+    }
+  },
+
+  // Export Full Multi-Page PDF with Handwritten Notes & Annotations
+  async exportFullPdf() {
+    if (this.mode === 'pdf' && !this.pdfDoc) {
+      this.showToast('Vui lòng mở một tài liệu PDF để xuất file.', 'warning');
+      return;
+    }
+
+    const { jsPDF } = window.jspdf || {};
+    if (!jsPDF) {
+      this.showToast('Thư viện tạo PDF đang chuẩn bị, chuyển sang lưu ảnh trang hiện tại.', 'info');
+      this.exportPageImage();
+      return;
+    }
+
+    const totalPages = (this.mode === 'pdf' && this.pdfDoc) ? this.totalPages : 1;
+    this.showToast(`⏳ Đang kết xuất ${totalPages} trang bài giảng có chữ viết...`, 'info', 4000);
+    this.showLoading(true);
+
+    try {
+      let pdfOut = null;
+      const exportScale = this.zoom * 1.5;
+
+      for (let p = 1; p <= totalPages; p++) {
+        const offCanvas = document.createElement('canvas');
+        const offCtx = offCanvas.getContext('2d');
+
+        if (this.mode === 'pdf' && this.pdfDoc) {
+          const page = await this.pdfDoc.getPage(p);
+          const viewport = page.getViewport({ scale: exportScale });
+          offCanvas.width = viewport.width;
+          offCanvas.height = viewport.height;
+
+          // Render original PDF page
+          await page.render({
+            canvasContext: offCtx,
+            viewport: viewport
+          }).promise;
+        } else {
+          // Whiteboard or Chalkboard
+          const pdfCanvas = this.elements.pdfCanvas;
+          offCanvas.width = pdfCanvas ? pdfCanvas.width : 1600;
+          offCanvas.height = pdfCanvas ? pdfCanvas.height : 1000;
+          
+          if (this.mode === 'chalkboard') {
+            offCtx.fillStyle = '#164e33';
+            offCtx.fillRect(0, 0, offCanvas.width, offCanvas.height);
+          } else {
+            offCtx.fillStyle = '#ffffff';
+            offCtx.fillRect(0, 0, offCanvas.width, offCanvas.height);
+          }
+        }
+
+        // Draw annotations for this page
+        const strokes = this.annotations[p] || [];
+        if (strokes.length > 0) {
+          strokes.forEach(stroke => {
+            this.renderSingleStroke(offCtx, stroke);
+          });
+        }
+
+        // Convert canvas to image
+        const imgData = offCanvas.toDataURL('image/jpeg', 0.94);
+        const orientation = offCanvas.width > offCanvas.height ? 'landscape' : 'portrait';
+
+        if (p === 1) {
+          pdfOut = new jsPDF({
+            orientation: orientation,
+            unit: 'px',
+            format: [offCanvas.width, offCanvas.height]
+          });
+          pdfOut.addImage(imgData, 'JPEG', 0, 0, offCanvas.width, offCanvas.height);
+        } else {
+          pdfOut.addPage([offCanvas.width, offCanvas.height], orientation);
+          pdfOut.addImage(imgData, 'JPEG', 0, 0, offCanvas.width, offCanvas.height);
+        }
+      }
+
+      const safeTitle = (this.currentDoc?.title || 'Bai_Giang').replace(/[^a-zA-Z0-9_\u00C0-\u1EF9]/g, '_');
+      const filename = `${safeTitle}_Co_Chu_Viet.pdf`;
+      pdfOut.save(filename);
+
+      this.showToast(`🎉 Đã lưu thành công file PDF có chữ viết: ${filename}`, 'success', 6000);
+    } catch (err) {
+      console.error('Error generating PDF:', err);
+      this.showToast('Không thể tạo file PDF đầy đủ, đã tự động chuyển sang lưu ảnh trang hiện tại.', 'warning');
+      this.exportPageImage();
+    } finally {
+      this.showLoading(false);
     }
   },
 
@@ -1668,7 +1799,10 @@ const LiveTeaching = {
 
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
 
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        this.exportFullPdf();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
         e.preventDefault();
         this.undo();
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
