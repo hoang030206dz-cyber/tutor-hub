@@ -2964,13 +2964,13 @@ window.renderParentPortal = renderParentPortal;
 window.checkParentPortalMode = checkParentPortalMode;
 
 // Open Live Teaching Workspace
-function openTeachingWorkspace(docPath, docTitle) {
+function openTeachingWorkspace(docPath, docTitle, docId = null) {
   const liveTab = document.querySelector('.nav-tab[data-tab="live-teaching"]');
   if (liveTab) liveTab.click();
   setTimeout(() => {
     if (window.LiveTeaching) {
       if (docPath) {
-        LiveTeaching.openDocument(docPath, docTitle);
+        LiveTeaching.openDocument(docPath, docTitle, null, docId);
       } else {
         LiveTeaching.init();
       }

@@ -1632,14 +1632,15 @@
     </div>
   </footer>
 
-  <!-- PDF.js for Online Teaching & Annotations -->
+  <!-- PDF.js for Online Teaching & Annotations (Zero-CORS offline & file:/// compatible) -->
+  <script src="libs/pdfjs/pdf.worker.min.js"></script>
   <script src="libs/pdfjs/pdf.min.js"></script>
   <script>
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'libs/pdfjs/pdf.worker.min.js';
+    if (window.pdfjsLib && window.pdfjsWorker) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = '';
     }
   </script>
-  <script src="live_teaching.js"></script>
-  <script src="app.js?v=20261129_01"></script>
+  <script src="live_teaching.js?v=20261129_02"></script>
+  <script src="app.js?v=20261129_02"></script>
 </body>
 </html>

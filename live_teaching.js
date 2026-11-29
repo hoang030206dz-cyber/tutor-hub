@@ -841,7 +841,7 @@ const LiveTeaching = {
     // Auto-open first document if not yet loaded
     if (!this.currentDoc && MATH_12_CATALOG[0] && MATH_12_CATALOG[0].files[0]) {
       const firstDoc = MATH_12_CATALOG[0].files[0];
-      this.openDocument(firstDoc.path, firstDoc.title);
+      this.openDocument(firstDoc.path, firstDoc.title, null, firstDoc.id);
     }
   },
 
@@ -904,7 +904,7 @@ const LiveTeaching = {
             isCurrent 
               ? 'bg-indigo-50/80 border-indigo-400 dark:bg-indigo-950/40 dark:border-indigo-600 shadow-xs' 
               : 'bg-white dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-700/60 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-slate-50 dark:hover:bg-slate-800'
-          }" onclick="LiveTeaching.openDocument('${f.path}', '${safeTitle}')">
+          }" onclick="LiveTeaching.openDocument('${f.path}', '${safeTitle}', null, '${f.id}')">
             <div class="flex-1 min-w-0 pr-2">
               <div class="font-medium text-slate-800 dark:text-slate-200 truncate ${isCurrent ? 'font-bold text-indigo-600 dark:text-indigo-400' : ''}" title="${f.title}">
                 ${f.title}
@@ -941,11 +941,59 @@ const LiveTeaching = {
     if (window.lucide) lucide.createIcons();
   },
 
-  // Open Document (From path or arrayBuffer)
-  async openDocument(docPath, docTitle, fileBuffer = null) {
+  // Load PDF Data dynamically via script injection (Zero CORS restriction on file:///)
+  loadPdfDataFromCacheOrScript(docId) {
+    return new Promise((resolve) => {
+      window.__PDF_CACHE__ = window.__PDF_CACHE__ || {};
+
+      const decodeBase64ToBytes = (b64) => {
+        try {
+          const binary = atob(b64);
+          const len = binary.length;
+          const bytes = new Uint8Array(len);
+          for (let i = 0; i < len; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          return bytes;
+        } catch (e) {
+          console.error('Lỗi giải mã base64 PDF:', e);
+          return null;
+        }
+      };
+
+      // Already in memory
+      if (window.__PDF_CACHE__[docId]) {
+        resolve(decodeBase64ToBytes(window.__PDF_CACHE__[docId]));
+        return;
+      }
+
+      // Dynamically load script (works seamlessly with file:/// protocol!)
+      const script = document.createElement('script');
+      script.src = `materials/pdf_data/${docId}.js?v=20261129`;
+      script.async = true;
+      script.onload = () => {
+        if (window.__PDF_CACHE__[docId]) {
+          const bytes = decodeBase64ToBytes(window.__PDF_CACHE__[docId]);
+          resolve(bytes);
+        } else {
+          resolve(null);
+        }
+        script.remove();
+      };
+      script.onerror = (e) => {
+        console.warn(`Không thể nạp script cho ${docId}:`, e);
+        resolve(null);
+        script.remove();
+      };
+      document.head.appendChild(script);
+    });
+  },
+
+  // Open Document (From path or arrayBuffer or docId)
+  async openDocument(docPath, docTitle, fileBuffer = null, docId = null) {
     this.mode = 'pdf';
     this.showLoading(true);
-    this.currentDoc = { path: docPath, title: docTitle };
+    this.currentDoc = { path: docPath, title: docTitle, id: docId };
     if (this.elements.currentDocTitle) {
       this.elements.currentDocTitle.textContent = docTitle;
       this.elements.currentDocTitle.title = docTitle;
@@ -962,11 +1010,29 @@ const LiveTeaching = {
         throw new Error('Thư viện PDF.js chưa sẵn sàng.');
       }
 
+      let dataBuffer = fileBuffer;
+
+      // Find docId if not provided
+      if (!dataBuffer && !docId && docPath) {
+        for (const ch of MATH_12_CATALOG) {
+          const found = ch.files.find(f => f.path === docPath || f.title === docTitle);
+          if (found) {
+            docId = found.id;
+            break;
+          }
+        }
+      }
+
+      // Always try offline zero-CORS script loader first if docId exists
+      if (!dataBuffer && docId) {
+        dataBuffer = await this.loadPdfDataFromCacheOrScript(docId);
+      }
+
       let loadingTask;
-      if (fileBuffer) {
-        loadingTask = pdfjsLib.getDocument({ data: fileBuffer });
+      if (dataBuffer) {
+        loadingTask = pdfjsLib.getDocument({ data: dataBuffer });
       } else {
-        // If file buffer not supplied, fetch relative URL
+        // Fallback to fetch relative URL (works on http/https server)
         loadingTask = pdfjsLib.getDocument(docPath);
       }
 
