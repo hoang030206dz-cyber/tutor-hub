@@ -228,6 +228,58 @@ function generateDefaultSessions() {
 function generateDefaultExams() {
   return [
     {
+      "id": "exam-12-ham-so-01",
+      "classId": "all",
+      "category": "Chuyên đề ôn tập",
+      "title": "Chương 1: Tính Đơn Điệu Hàm Số (Buổi 1)",
+      "difficulty": "Cơ bản - Khá",
+      "durationMinutes": "90",
+      "year": "2026",
+      "examUrl": "materials/12/Chương I. Hàm Số/1.1-Tài liệu - Tính đơn điệu hàm số (Buổi 1)_unlocked.pdf",
+      "solutionUrl": "",
+      "notes": "Chuyên đề xét tính đồng biến, nghịch biến và các bài toán tìm tham số m cơ bản.",
+      "tags": ["Toán 12", "Hàm Số", "Có Thể Dạy Online"]
+    },
+    {
+      "id": "exam-12-ghep-truc",
+      "classId": "all",
+      "category": "Chuyên đề ôn tập",
+      "title": "Chương 1: Kỹ Thuật Ghép Trục Tương Giao Hàm Hợp",
+      "difficulty": "Vận dụng cao",
+      "durationMinutes": "90",
+      "year": "2026",
+      "examUrl": "materials/12/Chương I. Hàm Số/10.3-Tài liệu - PP ghép trục.pdf",
+      "solutionUrl": "",
+      "notes": "Phương pháp giải nhanh trắc nghiệm tương giao hàm hợp cực hay cho kỳ thi THPT Quốc Gia.",
+      "tags": ["Toán 12", "Ghép Trục", "VDC"]
+    },
+    {
+      "id": "exam-12-oxyz-01",
+      "classId": "all",
+      "category": "Chuyên đề ôn tập",
+      "title": "Chương 2: Khái Niệm & Quy Tắc Vectơ Trong Không Gian",
+      "difficulty": "Cơ bản",
+      "durationMinutes": "90",
+      "year": "2026",
+      "examUrl": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/1.1-Khái niệm và các quy tắc vectơ trong không gian.pdf",
+      "solutionUrl": "",
+      "notes": "Các quy tắc cộng, trừ vectơ, quy tắc hình hộp và điều kiện đồng phẳng trong không gian.",
+      "tags": ["Toán 12", "Oxyz"]
+    },
+    {
+      "id": "exam-12-tich-phan-01",
+      "classId": "all",
+      "category": "Chuyên đề ôn tập",
+      "title": "Chương 4: Ứng Dụng Thực Tế - Bài Toán Vận Tốc & Quãng Đường",
+      "difficulty": "Khá",
+      "durationMinutes": "90",
+      "year": "2026",
+      "examUrl": "materials/12/Chương IV. Nguyên Hàm Tích Phân/3 1 Ứng dụng thực tế Bài toán tốc độ.pdf",
+      "solutionUrl": "",
+      "notes": "Ứng dụng tích phân tính quãng đường, vận tốc trong vật lý và bài toán thực tế.",
+      "tags": ["Toán 12", "Tích Phân", "Thực Tế"]
+    },
+    {
         "id":  "exam-1793847151367",
         "classId":  "all",
         "category":  "Đề thi thử",
@@ -1161,6 +1213,12 @@ function renderExams() {
                 <span>Xem Đề</span>
               </a>
             ` : ''}
+            ${ex.examUrl && ex.examUrl.includes('.pdf') ? `
+              <button onclick="openTeachingWorkspace('${ex.examUrl}', '${ex.title.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 flex items-center gap-1 transition-colors" title="Mở dạy và viết vẽ trực tiếp lên đề">
+                <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
+                <span>Dạy Online</span>
+              </button>
+            ` : ''}
             ${ex.solutionUrl ? `
               <a href="${ex.solutionUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-1 transition-colors">
                 <i data-lucide="file-check" class="w-3.5 h-3.5"></i>
@@ -1697,6 +1755,9 @@ function setupEventListeners() {
       if (targetTab === 'exams') {
         btnAddSession?.classList.add('hidden');
         btnAddExam?.classList.remove('hidden');
+      } else if (targetTab === 'live-teaching') {
+        btnAddSession?.classList.add('hidden');
+        btnAddExam?.classList.add('hidden');
       } else {
         btnAddSession?.classList.remove('hidden');
         btnAddExam?.classList.add('hidden');
@@ -1707,6 +1768,9 @@ function setupEventListeners() {
       if (targetTab === 'report') renderParentReport();
       if (targetTab === 'homework') renderHomework();
       if (targetTab === 'exams') renderExams();
+      if (targetTab === 'live-teaching') {
+        if (window.LiveTeaching) LiveTeaching.init();
+      }
     });
   });
 
@@ -2898,4 +2962,21 @@ window.openShareParentModal = openShareParentModal;
 window.openCloudSyncModal = openCloudSyncModal;
 window.renderParentPortal = renderParentPortal;
 window.checkParentPortalMode = checkParentPortalMode;
+
+// Open Live Teaching Workspace
+function openTeachingWorkspace(docPath, docTitle) {
+  const liveTab = document.querySelector('.nav-tab[data-tab="live-teaching"]');
+  if (liveTab) liveTab.click();
+  setTimeout(() => {
+    if (window.LiveTeaching) {
+      if (docPath) {
+        LiveTeaching.openDocument(docPath, docTitle);
+      } else {
+        LiveTeaching.init();
+      }
+    }
+  }, 120);
+}
+window.openTeachingWorkspace = openTeachingWorkspace;
+
 

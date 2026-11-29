@@ -298,6 +298,11 @@
           <i data-lucide="file-text" class="w-4 h-4"></i>
           <span>Kho Đề Thi Của Lớp</span>
         </button>
+        <button class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-white hover:bg-indigo-50 dark:hover:bg-indigo-950/40" data-tab="live-teaching">
+          <i data-lucide="presentation" class="w-4 h-4 text-indigo-500"></i>
+          <span>Dạy Online & Bảng Vẽ</span>
+          <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-indigo-600 text-white">Toán 12</span>
+        </button>
         <button class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800" data-tab="report">
           <i data-lucide="send" class="w-4 h-4"></i>
           <span>Báo Cáo Phụ Huynh</span>
@@ -494,6 +499,241 @@
         <button onclick="document.getElementById('btn-add-exam').click()" class="mt-4 px-4 py-2 text-xs font-semibold rounded-xl bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 hover:opacity-90">
           + Tải Đề Lên
         </button>
+      </div>
+    </section>
+
+    <!-- TAB CONTENT: LIVE TEACHING & INTERACTIVE BOARD (DẠY ONLINE & BẢNG TƯƠNG TÁC TOÁN 12) -->
+    <section id="tab-content-live-teaching" class="tab-pane hidden space-y-4">
+      <div id="live-teaching-workspace" class="bg-white dark:bg-[#111726] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col transition-all">
+        
+        <!-- TOP CONTROL BAR -->
+        <div class="p-3 sm:p-4 bg-slate-50 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <button onclick="LiveTeaching.toggleSidebar()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-all cursor-pointer" title="Ẩn/Hiện Thư Viện Tài Liệu">
+              <i data-lucide="menu" class="w-4 h-4"></i>
+            </button>
+            <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">
+              <i data-lucide="presentation" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Phòng Dạy Online • Toán 12</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Sẵn sàng giảng dạy
+                </span>
+              </div>
+              <h2 id="lt-doc-title" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate max-w-xs sm:max-w-md md:max-w-xl" title="Chưa chọn tài liệu">
+                1.1-Tài liệu - Tính đơn điệu hàm số (Buổi 1)
+              </h2>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <!-- Open PDF from local machine -->
+            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold shadow-2xs">
+              <i data-lucide="folder-open" class="w-3.5 h-3.5 text-indigo-500"></i>
+              <span>Mở PDF Từ Máy</span>
+              <input type="file" id="lt-file-input" accept="application/pdf" class="hidden">
+            </label>
+
+            <!-- Whiteboard / Chalkboard switcher -->
+            <button onclick="LiveTeaching.openBoard('whiteboard', 'Bảng Trắng Trực Tuyến')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold shadow-2xs cursor-pointer" title="Chuyển sang Bảng Trắng viết nháp">
+              <i data-lucide="square" class="w-3.5 h-3.5 text-slate-400"></i>
+              <span>Bảng Trắng</span>
+            </button>
+            <button onclick="LiveTeaching.openBoard('chalkboard', 'Bảng Xanh Phấn Học Đường')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-100 text-xs font-semibold shadow-2xs cursor-pointer" title="Chuyển sang Bảng Xanh ô ly viết phấn">
+              <i data-lucide="grid" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+              <span>Bảng Phấn</span>
+            </button>
+
+            <!-- Export Page Capture -->
+            <button onclick="LiveTeaching.exportPageImage()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs active:scale-95 cursor-pointer" title="Lưu lại trang bài giảng kèm chữ viết để gửi cho học sinh">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Lưu Bài Giảng</span>
+            </button>
+
+            <!-- Fullscreen -->
+            <button onclick="LiveTeaching.toggleFullscreen()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 cursor-pointer" title="Toàn màn hình (F)">
+              <i data-lucide="maximize" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- MAIN SPLIT WORKSPACE -->
+        <div class="flex flex-1 min-h-[700px] overflow-hidden relative">
+          
+          <!-- SIDEBAR: 108 TOÁN 12 TOPICS -->
+          <aside id="lt-sidebar" class="w-80 sm:w-88 border-r border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 p-3 sm:p-4 flex flex-col shrink-0 transition-all z-20">
+            <div class="space-y-3 mb-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                  <i data-lucide="library" class="w-3.5 h-3.5 text-indigo-500"></i>
+                  <span>Thư Viện 108 Bài Toán 12</span>
+                </span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">6 Chương</span>
+              </div>
+
+              <!-- Search Bar -->
+              <div class="relative">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="lt-search-input" placeholder="Tìm chuyên đề (vd: đơn điệu, ghép trục...)" class="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500">
+              </div>
+
+              <!-- Chapter Filter Select -->
+              <select id="lt-chapter-filter" class="w-full px-2.5 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-medium">
+                <option value="all">📚 Tất Cả Các Chương (108 bài)</option>
+                <option value="Chương I. Hàm Số">Chương 1: Hàm Số (42 bài)</option>
+                <option value="Chương II. Hệ Trục Tọa Độ Không Gian">Chương 2: Hệ Trục Oxyz (19 bài)</option>
+                <option value="Chương III. Mẫu Số Liệu Nghép Nhóm">Chương 3: Thống Kê Ghép Nhóm (3 bài)</option>
+                <option value="Chương IV. Nguyên Hàm Tích Phân">Chương 4: Nguyên Hàm - Tích Phân (20 bài)</option>
+                <option value="Chương V. Phương Pháp Tọa Độ Không Gian">Chương 5: PP Tọa Độ Oxyz (16 bài)</option>
+                <option value="Chương VI. Xác Suất Có Điều Kiện">Chương 6: Xác Suất Có Điều Kiện (8 bài)</option>
+              </select>
+            </div>
+
+            <!-- Scrollable Catalog List -->
+            <div id="lt-catalog-list" class="flex-1 overflow-y-auto pr-1 space-y-2 select-none">
+              <!-- Rendered via JS -->
+            </div>
+          </aside>
+
+          <!-- TEACHING CANVAS & ANNOTATION WORKSPACE -->
+          <main class="flex-1 flex flex-col bg-slate-200/50 dark:bg-[#070b12] relative overflow-hidden">
+            
+            <!-- FLOATING ANNOTATION TOOLBAR -->
+            <div id="lt-toolbar" class="sticky top-0 z-30 bg-white/95 dark:bg-[#111726]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 p-2 sm:px-4 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shadow-xs">
+              
+              <!-- Tools Group -->
+              <div class="flex items-center gap-1 shrink-0">
+                <!-- Pan / Hand -->
+                <button onclick="LiveTeaching.setTool('pan')" data-tool="pan" class="lt-tool-btn p-1.5 sm:p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer" title="Di chuyển trang (Phím cách)">
+                  <i data-lucide="hand" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Pen -->
+                <button onclick="LiveTeaching.setTool('pen')" data-tool="pen" class="lt-tool-btn active-tool p-1.5 sm:p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer" title="Bút viết (P)">
+                  <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Highlighter -->
+                <button onclick="LiveTeaching.setTool('highlighter')" data-tool="highlighter" class="lt-tool-btn p-1.5 sm:p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer" title="Bút dạ quang / Highlight (H)">
+                  <i data-lucide="highlighter" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Straight Line -->
+                <button onclick="LiveTeaching.setTool('line')" data-tool="line" class="lt-tool-btn p-1.5 sm:p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer" title="Thước kẻ / Đường thẳng (L)">
+                  <i data-lucide="minus" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Arrow -->
+                <button onclick="LiveTeaching.setTool('arrow')" data-tool="arrow" class="lt-tool-btn p-1.5 sm:p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer" title="Mũi tên chỉ dẫn (A)">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Rectangle -->
+                <button onclick="LiveTeaching.setTool('rect')" data-tool="rect" class="lt-tool-btn p-1.5 sm:p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer" title="Khung chữ nhật (R)">
+                  <i data-lucide="square" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Circle -->
+                <button onclick="LiveTeaching.setTool('circle')" data-tool="circle" class="lt-tool-btn p-1.5 sm:p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer" title="Khoanh tròn (C)">
+                  <i data-lucide="circle" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Text -->
+                <button onclick="LiveTeaching.setTool('text')" data-tool="text" class="lt-tool-btn p-1.5 sm:p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer" title="Viết chữ / Ghi chú (T)">
+                  <i data-lucide="type" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Eraser -->
+                <button onclick="LiveTeaching.setTool('eraser')" data-tool="eraser" class="lt-tool-btn p-1.5 sm:p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer" title="Tẩy nét vẽ (E)">
+                  <i data-lucide="eraser" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Laser Pointer -->
+                <button onclick="LiveTeaching.setTool('laser')" data-tool="laser" class="lt-tool-btn p-1.5 sm:p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition-all cursor-pointer" title="Con trỏ Laser phát sáng">
+                  <i data-lucide="target" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Color Palette -->
+              <div class="flex items-center gap-1.5 shrink-0 px-2 border-x border-slate-200 dark:border-slate-800">
+                <button onclick="LiveTeaching.setColor('#ef4444')" data-color="#ef4444" class="lt-color-btn w-5 h-5 rounded-full bg-red-500 ring-2 ring-offset-2 ring-slate-800 transition-all cursor-pointer" title="Đỏ"></button>
+                <button onclick="LiveTeaching.setColor('#2563eb')" data-color="#2563eb" class="lt-color-btn w-5 h-5 rounded-full bg-blue-600 transition-all cursor-pointer" title="Xanh dương"></button>
+                <button onclick="LiveTeaching.setColor('#eab308')" data-color="#eab308" class="lt-color-btn w-5 h-5 rounded-full bg-yellow-500 transition-all cursor-pointer" title="Vàng dạ quang"></button>
+                <button onclick="LiveTeaching.setColor('#10b981')" data-color="#10b981" class="lt-color-btn w-5 h-5 rounded-full bg-emerald-500 transition-all cursor-pointer" title="Xanh lá"></button>
+                <button onclick="LiveTeaching.setColor('#ffffff')" data-color="#ffffff" class="lt-color-btn w-5 h-5 rounded-full bg-white border border-slate-300 dark:border-slate-600 transition-all cursor-pointer" title="Trắng (phấn)"></button>
+                <button onclick="LiveTeaching.setColor('#0f172a')" data-color="#0f172a" class="lt-color-btn w-5 h-5 rounded-full bg-slate-900 border border-slate-700 transition-all cursor-pointer" title="Đen"></button>
+              </div>
+
+              <!-- Width Presets -->
+              <div class="flex items-center gap-1 shrink-0 px-2 border-r border-slate-200 dark:border-slate-800">
+                <button onclick="LiveTeaching.setWidth(2)" data-width="2" class="lt-width-btn px-2 py-1 rounded text-[11px] font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer" title="Nét mảnh">2px</button>
+                <button onclick="LiveTeaching.setWidth(4)" data-width="4" class="lt-width-btn active-width px-2 py-1 rounded text-[11px] font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer" title="Nét vừa">4px</button>
+                <button onclick="LiveTeaching.setWidth(8)" data-width="8" class="lt-width-btn px-2 py-1 rounded text-[11px] font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer" title="Nét đậm">8px</button>
+              </div>
+
+              <!-- Undo, Redo, Clear -->
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="LiveTeaching.undo()" class="p-1.5 sm:p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all cursor-pointer" title="Hoàn tác (Ctrl+Z)">
+                  <i data-lucide="undo" class="w-4 h-4"></i>
+                </button>
+                <button onclick="LiveTeaching.redo()" class="p-1.5 sm:p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all cursor-pointer" title="Làm lại (Ctrl+Y)">
+                  <i data-lucide="redo" class="w-4 h-4"></i>
+                </button>
+                <button onclick="LiveTeaching.clearCurrentPage()" class="p-1.5 sm:p-2 rounded-xl text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition-all cursor-pointer" title="Xóa toàn bộ nét vẽ trang này">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Pagination & Zoom Controls -->
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-xl text-xs font-mono font-bold">
+                  <button onclick="LiveTeaching.prevPage()" class="p-1 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer" title="Trang trước (←)">
+                    <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <input type="number" id="lt-page-input" value="1" min="1" max="1" class="w-10 text-center bg-transparent border-0 font-bold focus:outline-hidden" onchange="LiveTeaching.goToPage(this.value)">
+                  <span>/ <span id="lt-page-total">1</span></span>
+                  <button onclick="LiveTeaching.nextPage()" class="p-1 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer" title="Trang sau (→)">
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-xl text-xs font-mono">
+                  <button onclick="LiveTeaching.zoomOut()" class="p-1 hover:text-indigo-600 cursor-pointer" title="Thu nhỏ (-)">
+                    <i data-lucide="zoom-out" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <span id="lt-zoom-display" class="font-bold">120%</span>
+                  <button onclick="LiveTeaching.zoomIn()" class="p-1 hover:text-indigo-600 cursor-pointer" title="Phóng to (+)">
+                    <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- CANVAS VIEWPORT -->
+            <div id="lt-canvas-viewport" class="flex-1 overflow-auto p-4 sm:p-6 flex items-start justify-center relative select-none">
+              <div id="lt-canvas-wrapper" class="relative shadow-2xl rounded-lg bg-white overflow-hidden transition-all inline-block">
+                <!-- PDF Layer -->
+                <canvas id="lt-pdf-canvas" class="block"></canvas>
+                <!-- Annotation Layer -->
+                <canvas id="lt-draw-canvas" class="absolute inset-0 z-10 touch-none cursor-crosshair"></canvas>
+              </div>
+
+              <!-- Loading Spinner Overlay -->
+              <div id="lt-loading" class="hidden absolute inset-0 bg-slate-900/20 backdrop-blur-xs flex items-center justify-center z-50">
+                <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 shadow-xl flex items-center gap-3 border border-slate-200 dark:border-slate-700">
+                  <i data-lucide="loader-2" class="w-5 h-5 text-indigo-600 animate-spin"></i>
+                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Đang tải tài liệu...</span>
+                </div>
+              </div>
+            </div>
+
+          </main>
+        </div>
+
       </div>
     </section>
 
@@ -1392,6 +1632,14 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261127_02"></script>
+  <!-- PDF.js for Online Teaching & Annotations -->
+  <script src="libs/pdfjs/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'libs/pdfjs/pdf.worker.min.js';
+    }
+  </script>
+  <script src="live_teaching.js"></script>
+  <script src="app.js?v=20261129_01"></script>
 </body>
 </html>

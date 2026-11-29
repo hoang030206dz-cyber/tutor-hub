@@ -1,0 +1,800 @@
+[
+  {
+    "chapter": "Chương I. Hàm Số",
+    "icon": "trending-up",
+    "count": 42,
+    "files": [
+      {
+        "id": "mat12-0-0",
+        "filename": "0.Tài liệu - Làm quen với đồ thị hàm số.pdf",
+        "title": "0.Tài liệu - Làm quen với đồ thị hàm số",
+        "sizeKb": 216.2,
+        "path": "materials/12/Chương I. Hàm Số/0.Tài liệu - Làm quen với đồ thị hàm số.pdf"
+      },
+      {
+        "id": "mat12-0-1",
+        "filename": "1.1-Tài liệu - Tính đơn điệu hàm số (Buổi 1)_unlocked.pdf",
+        "title": "1.1-Tài liệu - Tính đơn điệu hàm số (Buổi 1)",
+        "sizeKb": 801.7,
+        "path": "materials/12/Chương I. Hàm Số/1.1-Tài liệu - Tính đơn điệu hàm số (Buổi 1)_unlocked.pdf"
+      },
+      {
+        "id": "mat12-0-2",
+        "filename": "1.2-Tài liệu - Biện luận tính đơn điệu (Buổi 1)_unlocked.pdf",
+        "title": "1.2-Tài liệu - Biện luận tính đơn điệu (Buổi 1)",
+        "sizeKb": 542.1,
+        "path": "materials/12/Chương I. Hàm Số/1.2-Tài liệu - Biện luận tính đơn điệu (Buổi 1)_unlocked.pdf"
+      },
+      {
+        "id": "mat12-0-3",
+        "filename": "1.3-Tài liệu - Biện luận tính đơn điệu (Buổi 2)_unlocked.pdf",
+        "title": "1.3-Tài liệu - Biện luận tính đơn điệu (Buổi 2)",
+        "sizeKb": 276.7,
+        "path": "materials/12/Chương I. Hàm Số/1.3-Tài liệu - Biện luận tính đơn điệu (Buổi 2)_unlocked.pdf"
+      },
+      {
+        "id": "mat12-0-4",
+        "filename": "1.4-Ôn-tập-tinh-đơn-điệu-cỡ-15.pdf",
+        "title": "1.4-Ôn-tập-tinh-đơn-điệu-cỡ-15",
+        "sizeKb": 628.1,
+        "path": "materials/12/Chương I. Hàm Số/1.4-Ôn-tập-tinh-đơn-điệu-cỡ-15.pdf"
+      },
+      {
+        "id": "mat12-0-5",
+        "filename": "10.1-Tài liệu - Đếm số nghiệm hàm hợp.pdf",
+        "title": "10.1-Tài liệu - Đếm số nghiệm hàm hợp",
+        "sizeKb": 302.4,
+        "path": "materials/12/Chương I. Hàm Số/10.1-Tài liệu - Đếm số nghiệm hàm hợp.pdf"
+      },
+      {
+        "id": "mat12-0-6",
+        "filename": "10.2-Tài liệu - Biện luận số nghiệm.pdf",
+        "title": "10.2-Tài liệu - Biện luận số nghiệm",
+        "sizeKb": 398.6,
+        "path": "materials/12/Chương I. Hàm Số/10.2-Tài liệu - Biện luận số nghiệm.pdf"
+      },
+      {
+        "id": "mat12-0-7",
+        "filename": "10.3-Tài liệu - PP ghép trục.pdf",
+        "title": "10.3-Tài liệu - PP ghép trục",
+        "sizeKb": 183.2,
+        "path": "materials/12/Chương I. Hàm Số/10.3-Tài liệu - PP ghép trục.pdf"
+      },
+      {
+        "id": "mat12-0-8",
+        "filename": "10.4-Luyện tập thêm tương giao hàm hợp.pdf",
+        "title": "10.4-Luyện tập thêm tương giao hàm hợp",
+        "sizeKb": 657.5,
+        "path": "materials/12/Chương I. Hàm Số/10.4-Luyện tập thêm tương giao hàm hợp.pdf"
+      },
+      {
+        "id": "mat12-0-9",
+        "filename": "11.1-Tài liệu - Cực trị hàm trị tuyệt đối (tiết 1).pdf",
+        "title": "11.1-Tài liệu - Cực trị hàm trị tuyệt đối (tiết 1)",
+        "sizeKb": 654.5,
+        "path": "materials/12/Chương I. Hàm Số/11.1-Tài liệu - Cực trị hàm trị tuyệt đối (tiết 1).pdf"
+      },
+      {
+        "id": "mat12-0-10",
+        "filename": "11.2-Tài liệu - Cực trị hàm trị tuyệt đối phần 2.pdf",
+        "title": "11.2-Tài liệu - Cực trị hàm trị tuyệt đối phần 2",
+        "sizeKb": 500.0,
+        "path": "materials/12/Chương I. Hàm Số/11.2-Tài liệu - Cực trị hàm trị tuyệt đối phần 2.pdf"
+      },
+      {
+        "id": "mat12-0-11",
+        "filename": "12.1-Tài liệu - PTTT tại điểm.pdf",
+        "title": "12.1-Tài liệu - PTTT tại điểm",
+        "sizeKb": 238.2,
+        "path": "materials/12/Chương I. Hàm Số/12.1-Tài liệu - PTTT tại điểm.pdf"
+      },
+      {
+        "id": "mat12-0-12",
+        "filename": "12.2-Tài liệu - PTTT qua điểm.pdf",
+        "title": "12.2-Tài liệu - PTTT qua điểm",
+        "sizeKb": 463.5,
+        "path": "materials/12/Chương I. Hàm Số/12.2-Tài liệu - PTTT qua điểm.pdf"
+      },
+      {
+        "id": "mat12-0-13",
+        "filename": "13 1 GTLN - GTNN chứa giá trị tuyệt đối.pdf",
+        "title": "13 1 GTLN - GTNN chứa giá trị tuyệt đối",
+        "sizeKb": 779.5,
+        "path": "materials/12/Chương I. Hàm Số/13 1 GTLN - GTNN chứa giá trị tuyệt đối.pdf"
+      },
+      {
+        "id": "mat12-0-14",
+        "filename": "13 1 Luyện tập - Minmax hàm trị tuyệt đối.pdf",
+        "title": "13 1 Luyện tập - Minmax hàm trị tuyệt đối",
+        "sizeKb": 624.7,
+        "path": "materials/12/Chương I. Hàm Số/13 1 Luyện tập - Minmax hàm trị tuyệt đối.pdf"
+      },
+      {
+        "id": "mat12-0-15",
+        "filename": "14 1 Ứng dụng bài toán thực tế (Buổi 1).pdf",
+        "title": "14 1 Ứng dụng bài toán thực tế (Buổi 1)",
+        "sizeKb": 386.4,
+        "path": "materials/12/Chương I. Hàm Số/14 1 Ứng dụng bài toán thực tế (Buổi 1).pdf"
+      },
+      {
+        "id": "mat12-0-16",
+        "filename": "14 2 Ứng dụng bài toán thực tế tối ưu (Phần 2).pdf",
+        "title": "14 2 Ứng dụng bài toán thực tế tối ưu (Phần 2)",
+        "sizeKb": 381.0,
+        "path": "materials/12/Chương I. Hàm Số/14 2 Ứng dụng bài toán thực tế tối ưu (Phần 2).pdf"
+      },
+      {
+        "id": "mat12-0-17",
+        "filename": "14 3 Minmax khối tròn xoay.pdf",
+        "title": "14 3 Minmax khối tròn xoay",
+        "sizeKb": 694.0,
+        "path": "materials/12/Chương I. Hàm Số/14 3 Minmax khối tròn xoay.pdf"
+      },
+      {
+        "id": "mat12-0-18",
+        "filename": "2.1-Cực trị của hàm số (Tiết 1).pdf",
+        "title": "2.1-Cực trị của hàm số (Tiết 1)",
+        "sizeKb": 788.6,
+        "path": "materials/12/Chương I. Hàm Số/2.1-Cực trị của hàm số (Tiết 1).pdf"
+      },
+      {
+        "id": "mat12-0-19",
+        "filename": "2.2-Tìm m để hàm số đạt CĐ CT tại 1 điểm.pdf",
+        "title": "2.2-Tìm m để hàm số đạt CĐ CT tại 1 điểm",
+        "sizeKb": 428.6,
+        "path": "materials/12/Chương I. Hàm Số/2.2-Tìm m để hàm số đạt CĐ CT tại 1 điểm.pdf"
+      },
+      {
+        "id": "mat12-0-20",
+        "filename": "2.3-Luyện tập thêm cực trị.pdf",
+        "title": "2.3-Luyện tập thêm cực trị",
+        "sizeKb": 572.8,
+        "path": "materials/12/Chương I. Hàm Số/2.3-Luyện tập thêm cực trị.pdf"
+      },
+      {
+        "id": "mat12-0-21",
+        "filename": "2.4-Tài liệu - Cực trị hàm trùng phương và cực trị hàm bậc ba.pdf",
+        "title": "2.4-Tài liệu - Cực trị hàm trùng phương và cực trị hàm bậc ba",
+        "sizeKb": 471.3,
+        "path": "materials/12/Chương I. Hàm Số/2.4-Tài liệu - Cực trị hàm trùng phương và cực trị hàm bậc ba.pdf"
+      },
+      {
+        "id": "mat12-0-22",
+        "filename": "3.1-Tài liệu - Tìm GTLN - GTNN của hàm số (Buổi 1).pdf",
+        "title": "3.1-Tài liệu - Tìm GTLN - GTNN của hàm số (Buổi 1)",
+        "sizeKb": 908.0,
+        "path": "materials/12/Chương I. Hàm Số/3.1-Tài liệu - Tìm GTLN - GTNN của hàm số (Buổi 1).pdf"
+      },
+      {
+        "id": "mat12-0-23",
+        "filename": "3.2-Tài liệu - Tìm GTLN - GTNN của hàm số (Buổi 2).pdf",
+        "title": "3.2-Tài liệu - Tìm GTLN - GTNN của hàm số (Buổi 2)",
+        "sizeKb": 146.2,
+        "path": "materials/12/Chương I. Hàm Số/3.2-Tài liệu - Tìm GTLN - GTNN của hàm số (Buổi 2).pdf"
+      },
+      {
+        "id": "mat12-0-24",
+        "filename": "3.3-Tài liệu - ỨNG DỤNG ĐẠO HÀM TÌM MIN MAX BÀI TOÁN LIÊN QUAN ĐẾN THỰC TIỄN.pdf",
+        "title": "3.3-Tài liệu - ỨNG DỤNG ĐẠO HÀM TÌM MIN MAX BÀI TOÁN LIÊN QUAN ĐẾN THỰC TIỄN",
+        "sizeKb": 205.6,
+        "path": "materials/12/Chương I. Hàm Số/3.3-Tài liệu - ỨNG DỤNG ĐẠO HÀM TÌM MIN MAX BÀI TOÁN LIÊN QUAN ĐẾN THỰC TIỄN.pdf"
+      },
+      {
+        "id": "mat12-0-25",
+        "filename": "4.1-Tài liệu - Đường tiệm cận (Buổi 1).pdf",
+        "title": "4.1-Tài liệu - Đường tiệm cận (Buổi 1)",
+        "sizeKb": 733.0,
+        "path": "materials/12/Chương I. Hàm Số/4.1-Tài liệu - Đường tiệm cận (Buổi 1).pdf"
+      },
+      {
+        "id": "mat12-0-26",
+        "filename": "4.2-Tài liệu - Biện luận đường tiệm cận.pdf",
+        "title": "4.2-Tài liệu - Biện luận đường tiệm cận",
+        "sizeKb": 309.4,
+        "path": "materials/12/Chương I. Hàm Số/4.2-Tài liệu - Biện luận đường tiệm cận.pdf"
+      },
+      {
+        "id": "mat12-0-27",
+        "filename": "4.3-Tài liệu - Tiệm cận xiên.pdf",
+        "title": "4.3-Tài liệu - Tiệm cận xiên",
+        "sizeKb": 626.7,
+        "path": "materials/12/Chương I. Hàm Số/4.3-Tài liệu - Tiệm cận xiên.pdf"
+      },
+      {
+        "id": "mat12-0-28",
+        "filename": "5.1.Tài liệu - Làm quen với đồ thị hàm số.pdf",
+        "title": "5.1.Tài liệu - Làm quen với đồ thị hàm số",
+        "sizeKb": 216.2,
+        "path": "materials/12/Chương I. Hàm Số/5.1.Tài liệu - Làm quen với đồ thị hàm số.pdf"
+      },
+      {
+        "id": "mat12-0-29",
+        "filename": "5.2-Đồ thị giá trị tuyệt đối.pdf",
+        "title": "5.2-Đồ thị giá trị tuyệt đối",
+        "sizeKb": 916.2,
+        "path": "materials/12/Chương I. Hàm Số/5.2-Đồ thị giá trị tuyệt đối.pdf"
+      },
+      {
+        "id": "mat12-0-30",
+        "filename": "5.3-BTVN - Nhận biết hình dáng đồ thị trắc nghiệm.pdf",
+        "title": "5.3-BTVN - Nhận biết hình dáng đồ thị trắc nghiệm",
+        "sizeKb": 893.1,
+        "path": "materials/12/Chương I. Hàm Số/5.3-BTVN - Nhận biết hình dáng đồ thị trắc nghiệm.pdf"
+      },
+      {
+        "id": "mat12-0-31",
+        "filename": "5.4-Tài liệu - Nhận Biết hệ số của hàm số dựa vào Đồ Thị.pdf",
+        "title": "5.4-Tài liệu - Nhận Biết hệ số của hàm số dựa vào Đồ Thị",
+        "sizeKb": 447.7,
+        "path": "materials/12/Chương I. Hàm Số/5.4-Tài liệu - Nhận Biết hệ số của hàm số dựa vào Đồ Thị.pdf"
+      },
+      {
+        "id": "mat12-0-32",
+        "filename": "6.1-Tương giao đồ thị tiết 1.pdf",
+        "title": "6.1-Tương giao đồ thị tiết 1",
+        "sizeKb": 1453.8,
+        "path": "materials/12/Chương I. Hàm Số/6.1-Tương giao đồ thị tiết 1.pdf"
+      },
+      {
+        "id": "mat12-0-33",
+        "filename": "6.2-Tài Liệu - Các bài toán tìm m.pdf",
+        "title": "6.2-Tài Liệu - Các bài toán tìm m",
+        "sizeKb": 241.4,
+        "path": "materials/12/Chương I. Hàm Số/6.2-Tài Liệu - Các bài toán tìm m.pdf"
+      },
+      {
+        "id": "mat12-0-34",
+        "filename": "7.1-Làm quen đồ thị đạo hàm.pdf",
+        "title": "7.1-Làm quen đồ thị đạo hàm",
+        "sizeKb": 283.1,
+        "path": "materials/12/Chương I. Hàm Số/7.1-Làm quen đồ thị đạo hàm.pdf"
+      },
+      {
+        "id": "mat12-0-35",
+        "filename": "7.2-Tài liệu - Tính Đơn điệu hàm hợp p1.pdf",
+        "title": "7.2-Tài liệu - Tính Đơn điệu hàm hợp p1",
+        "sizeKb": 553.7,
+        "path": "materials/12/Chương I. Hàm Số/7.2-Tài liệu - Tính Đơn điệu hàm hợp p1.pdf"
+      },
+      {
+        "id": "mat12-0-36",
+        "filename": "7.3-Ôn-tập-đơn-điệu-hàm-hợp.pdf",
+        "title": "7.3-Ôn-tập-đơn-điệu-hàm-hợp",
+        "sizeKb": 380.8,
+        "path": "materials/12/Chương I. Hàm Số/7.3-Ôn-tập-đơn-điệu-hàm-hợp.pdf"
+      },
+      {
+        "id": "mat12-0-37",
+        "filename": "7.4-Tài liệu - Tính Đơn điệu hàm hợp (Phần 2).pdf",
+        "title": "7.4-Tài liệu - Tính Đơn điệu hàm hợp (Phần 2)",
+        "sizeKb": 719.4,
+        "path": "materials/12/Chương I. Hàm Số/7.4-Tài liệu - Tính Đơn điệu hàm hợp (Phần 2).pdf"
+      },
+      {
+        "id": "mat12-0-38",
+        "filename": "8.1-Tài liệu - Cực trị hàm hợp (Buổi 1).pdf",
+        "title": "8.1-Tài liệu - Cực trị hàm hợp (Buổi 1)",
+        "sizeKb": 300.3,
+        "path": "materials/12/Chương I. Hàm Số/8.1-Tài liệu - Cực trị hàm hợp (Buổi 1).pdf"
+      },
+      {
+        "id": "mat12-0-39",
+        "filename": "8.2-Cực-trị-hàm-hợp-live.pdf",
+        "title": "8.2-Cực-trị-hàm-hợp-live",
+        "sizeKb": 487.3,
+        "path": "materials/12/Chương I. Hàm Số/8.2-Cực-trị-hàm-hợp-live.pdf"
+      },
+      {
+        "id": "mat12-0-40",
+        "filename": "8.3-Tài liệu - Cực trị hàm hợp (Buổi 2).pdf",
+        "title": "8.3-Tài liệu - Cực trị hàm hợp (Buổi 2)",
+        "sizeKb": 416.2,
+        "path": "materials/12/Chương I. Hàm Số/8.3-Tài liệu - Cực trị hàm hợp (Buổi 2).pdf"
+      },
+      {
+        "id": "mat12-0-41",
+        "filename": "9.Tài liệu - Minmax-hàm-hợp.pdf",
+        "title": "9.Tài liệu - Minmax-hàm-hợp",
+        "sizeKb": 724.4,
+        "path": "materials/12/Chương I. Hàm Số/9.Tài liệu - Minmax-hàm-hợp.pdf"
+      }
+    ]
+  },
+  {
+    "chapter": "Chương II. Hệ Trục Tọa Độ Không Gian",
+    "icon": "box",
+    "count": 19,
+    "files": [
+      {
+        "id": "mat12-1-0",
+        "filename": "1.1-Khái niệm và các quy tắc vectơ trong không gian.pdf",
+        "title": "1.1-Khái niệm và các quy tắc vectơ trong không gian",
+        "sizeKb": 663.3,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/1.1-Khái niệm và các quy tắc vectơ trong không gian.pdf"
+      },
+      {
+        "id": "mat12-1-1",
+        "filename": "1.2-Phép toán vectơ trong hình chóp, tứ diện.pdf",
+        "title": "1.2-Phép toán vectơ trong hình chóp, tứ diện",
+        "sizeKb": 619.0,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/1.2-Phép toán vectơ trong hình chóp, tứ diện.pdf"
+      },
+      {
+        "id": "mat12-1-2",
+        "filename": "1.3-Phép toán vectơ trong hình hộp, lăng trụ.pdf",
+        "title": "1.3-Phép toán vectơ trong hình hộp, lăng trụ",
+        "sizeKb": 803.8,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/1.3-Phép toán vectơ trong hình hộp, lăng trụ.pdf"
+      },
+      {
+        "id": "mat12-1-3",
+        "filename": "1.4-BTVN  - Vectơ trong không gian (Phần 1)(ok).pdf",
+        "title": "1.4-BTVN  - Vectơ trong không gian (Phần 1)(ok)",
+        "sizeKb": 502.6,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/1.4-BTVN  - Vectơ trong không gian (Phần 1)(ok).pdf"
+      },
+      {
+        "id": "mat12-1-4",
+        "filename": "1.5 Đề luyện tập - Ôn tập vectơ trong KG.pdf",
+        "title": "1.5 Đề luyện tập - Ôn tập vectơ trong KG",
+        "sizeKb": 782.4,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/1.5 Đề luyện tập - Ôn tập vectơ trong KG.pdf"
+      },
+      {
+        "id": "mat12-1-5",
+        "filename": "1.6 Tài liệu - Bài toán hợp lực - vectơ đồng phẳng.pdf",
+        "title": "1.6 Tài liệu - Bài toán hợp lực - vectơ đồng phẳng",
+        "sizeKb": 803.0,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/1.6 Tài liệu - Bài toán hợp lực - vectơ đồng phẳng.pdf"
+      },
+      {
+        "id": "mat12-1-6",
+        "filename": "2.2 Đề luyện tập - Góc giữa 2 vectơ - Tích vô hướng.pdf",
+        "title": "2.2 Đề luyện tập - Góc giữa 2 vectơ - Tích vô hướng",
+        "sizeKb": 699.3,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/2.2 Đề luyện tập - Góc giữa 2 vectơ - Tích vô hướng.pdf"
+      },
+      {
+        "id": "mat12-1-7",
+        "filename": "2.3 Ôn tập dạng bài đúng sai - điền đáp án.pdf",
+        "title": "2.3 Ôn tập dạng bài đúng sai - điền đáp án",
+        "sizeKb": 447.2,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/2.3 Ôn tập dạng bài đúng sai - điền đáp án.pdf"
+      },
+      {
+        "id": "mat12-1-8",
+        "filename": "3.1-Công thức điểm - vectơ.pdf",
+        "title": "3.1-Công thức điểm - vectơ",
+        "sizeKb": 916.2,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/3.1-Công thức điểm - vectơ.pdf"
+      },
+      {
+        "id": "mat12-1-9",
+        "filename": "3.2-Tích có hướng và ứng dụng.pdf",
+        "title": "3.2-Tích có hướng và ứng dụng",
+        "sizeKb": 770.7,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/3.2-Tích có hướng và ứng dụng.pdf"
+      },
+      {
+        "id": "mat12-1-10",
+        "filename": "3.3-Luyện tập thêm.pdf",
+        "title": "3.3-Luyện tập thêm",
+        "sizeKb": 773.3,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/3.3-Luyện tập thêm.pdf"
+      },
+      {
+        "id": "mat12-1-11",
+        "filename": "3.4 Luyện tập thêm.pdf",
+        "title": "3.4 Luyện tập thêm",
+        "sizeKb": 702.7,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/3.4 Luyện tập thêm.pdf"
+      },
+      {
+        "id": "mat12-1-12",
+        "filename": "3.4-HƯỚNG DẪN BẤM MÁY TÍNH TỌA ĐỘ VECTO TRONG KHÔNG GIAN (OXYZ).pdf",
+        "title": "3.4-HƯỚNG DẪN BẤM MÁY TÍNH TỌA ĐỘ VECTO TRONG KHÔNG GIAN (OXYZ)",
+        "sizeKb": 250.8,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/3.4-HƯỚNG DẪN BẤM MÁY TÍNH TỌA ĐỘ VECTO TRONG KHÔNG GIAN (OXYZ).pdf"
+      },
+      {
+        "id": "mat12-1-13",
+        "filename": "3.5 Ôn tập công thức vectơ trong KG.pdf",
+        "title": "3.5 Ôn tập công thức vectơ trong KG",
+        "sizeKb": 368.6,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/3.5 Ôn tập công thức vectơ trong KG.pdf"
+      },
+      {
+        "id": "mat12-1-14",
+        "filename": "4 Tài liệu - Tìm tọa độ điểm thỏa mãn tổng hiệu vectơ đạt GTLN-NN.pdf",
+        "title": "4 Tài liệu - Tìm tọa độ điểm thỏa mãn tổng hiệu vectơ đạt GTLN-NN",
+        "sizeKb": 315.0,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/4 Tài liệu - Tìm tọa độ điểm thỏa mãn tổng hiệu vectơ đạt GTLN-NN.pdf"
+      },
+      {
+        "id": "mat12-1-15",
+        "filename": "5 1 [TIẾT 1] BÀI TOÁN THỰC TẾ XÁC ĐỊNH TỌA ĐIỂM TRONG KG OXYZ.pdf",
+        "title": "5 1 [TIẾT 1] BÀI TOÁN THỰC TẾ XÁC ĐỊNH TỌA ĐIỂM TRONG KG OXYZ",
+        "sizeKb": 1069.7,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/5 1 [TIẾT 1] BÀI TOÁN THỰC TẾ XÁC ĐỊNH TỌA ĐIỂM TRONG KG OXYZ.pdf"
+      },
+      {
+        "id": "mat12-1-16",
+        "filename": "5 2 [TIẾT 2] Tài liệu - Đặt Oxyz vào chóp, lăng trụ, hộp.pdf",
+        "title": "5 2 [TIẾT 2] Tài liệu - Đặt Oxyz vào chóp, lăng trụ, hộp",
+        "sizeKb": 436.8,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/5 2 [TIẾT 2] Tài liệu - Đặt Oxyz vào chóp, lăng trụ, hộp.pdf"
+      },
+      {
+        "id": "mat12-1-17",
+        "filename": "5 3 [TIẾT 3] Tài liệu - Tính KC giữa 2 đt chéo nhau bằng PP đặt trục.pdf",
+        "title": "5 3 [TIẾT 3] Tài liệu - Tính KC giữa 2 đt chéo nhau bằng PP đặt trục",
+        "sizeKb": 384.5,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/5 3 [TIẾT 3] Tài liệu - Tính KC giữa 2 đt chéo nhau bằng PP đặt trục.pdf"
+      },
+      {
+        "id": "mat12-1-18",
+        "filename": "5 4 [TIẾT 4] Tính góc giữa 2ĐT - 2MP bằng PP đặt trục.pdf",
+        "title": "5 4 [TIẾT 4] Tính góc giữa 2ĐT - 2MP bằng PP đặt trục",
+        "sizeKb": 601.6,
+        "path": "materials/12/Chương II. Hệ Trục Tọa Độ Không Gian/5 4 [TIẾT 4] Tính góc giữa 2ĐT - 2MP bằng PP đặt trục.pdf"
+      }
+    ]
+  },
+  {
+    "chapter": "Chương III. Mẫu Số Liệu Nghép Nhóm",
+    "icon": "bar-chart-2",
+    "count": 3,
+    "files": [
+      {
+        "id": "mat12-2-0",
+        "filename": "1 KHOẢNG TỨ PHÂN VỊ - KHOẢNG BIẾN THIÊN_unlocked.pdf",
+        "title": "1 KHOẢNG TỨ PHÂN VỊ - KHOẢNG BIẾN THIÊN",
+        "sizeKb": 543.1,
+        "path": "materials/12/Chương III. Mẫu Số Liệu Nghép Nhóm/1 KHOẢNG TỨ PHÂN VỊ - KHOẢNG BIẾN THIÊN_unlocked.pdf"
+      },
+      {
+        "id": "mat12-2-1",
+        "filename": "2 Số trung bình - Phương sai -  Độ lệch chuẩn_unlocked.pdf",
+        "title": "2 Số trung bình - Phương sai -  Độ lệch chuẩn",
+        "sizeKb": 238.2,
+        "path": "materials/12/Chương III. Mẫu Số Liệu Nghép Nhóm/2 Số trung bình - Phương sai -  Độ lệch chuẩn_unlocked.pdf"
+      },
+      {
+        "id": "mat12-2-2",
+        "filename": "3 Ôn tập tổng hợp - kiến thức thống kê lớp 12_unlocked.pdf",
+        "title": "3 Ôn tập tổng hợp - kiến thức thống kê lớp 12",
+        "sizeKb": 566.9,
+        "path": "materials/12/Chương III. Mẫu Số Liệu Nghép Nhóm/3 Ôn tập tổng hợp - kiến thức thống kê lớp 12_unlocked.pdf"
+      }
+    ]
+  },
+  {
+    "chapter": "Chương IV. Nguyên Hàm Tích Phân",
+    "icon": "infinity",
+    "count": 20,
+    "files": [
+      {
+        "id": "mat12-3-0",
+        "filename": "1 1 Tài liệu - Nguyên hàm (Buổi 1).pdf",
+        "title": "1 1 Tài liệu - Nguyên hàm (Buổi 1)",
+        "sizeKb": 310.9,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/1 1 Tài liệu - Nguyên hàm (Buổi 1).pdf"
+      },
+      {
+        "id": "mat12-3-1",
+        "filename": "1 2 Tài liệu - Tiết 2 Nguyên hàm hàm hợp.pdf",
+        "title": "1 2 Tài liệu - Tiết 2 Nguyên hàm hàm hợp",
+        "sizeKb": 601.9,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/1 2 Tài liệu - Tiết 2 Nguyên hàm hàm hợp.pdf"
+      },
+      {
+        "id": "mat12-3-2",
+        "filename": "1 3 Tài liệu - Tiết 3 Nguyên hàm hữu tỉ.pdf",
+        "title": "1 3 Tài liệu - Tiết 3 Nguyên hàm hữu tỉ",
+        "sizeKb": 199.6,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/1 3 Tài liệu - Tiết 3 Nguyên hàm hữu tỉ.pdf"
+      },
+      {
+        "id": "mat12-3-3",
+        "filename": "1 4 Tài liệu - Tiết 4 Nguyên hàm lượng giác.pdf",
+        "title": "1 4 Tài liệu - Tiết 4 Nguyên hàm lượng giác",
+        "sizeKb": 135.1,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/1 4 Tài liệu - Tiết 4 Nguyên hàm lượng giác.pdf"
+      },
+      {
+        "id": "mat12-3-4",
+        "filename": "1 5 Tài-liệu-Bấm-máy-tính-nguyên-hàm.pdf",
+        "title": "1 5 Tài-liệu-Bấm-máy-tính-nguyên-hàm",
+        "sizeKb": 310.2,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/1 5 Tài-liệu-Bấm-máy-tính-nguyên-hàm.pdf"
+      },
+      {
+        "id": "mat12-3-5",
+        "filename": "2 1 Tính tích phân.pdf",
+        "title": "2 1 Tính tích phân",
+        "sizeKb": 422.6,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/2 1 Tính tích phân.pdf"
+      },
+      {
+        "id": "mat12-3-6",
+        "filename": "2 2 HƯỚNG DẪN BẤM MÁY TÍNH TÍCH PHÂN.pdf",
+        "title": "2 2 HƯỚNG DẪN BẤM MÁY TÍNH TÍCH PHÂN",
+        "sizeKb": 232.2,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/2 2 HƯỚNG DẪN BẤM MÁY TÍNH TÍCH PHÂN.pdf"
+      },
+      {
+        "id": "mat12-3-7",
+        "filename": "3 1 Ứng dụng thực tế Bài toán tốc độ.pdf",
+        "title": "3 1 Ứng dụng thực tế Bài toán tốc độ",
+        "sizeKb": 345.3,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/3 1 Ứng dụng thực tế Bài toán tốc độ.pdf"
+      },
+      {
+        "id": "mat12-3-8",
+        "filename": "3 10 Ôn tập dạng bài đúng sai Ứng dụng tích phân.pdf",
+        "title": "3 10 Ôn tập dạng bài đúng sai Ứng dụng tích phân",
+        "sizeKb": 703.4,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/3 10 Ôn tập dạng bài đúng sai Ứng dụng tích phân.pdf"
+      },
+      {
+        "id": "mat12-3-9",
+        "filename": "3 11 Đề tổng ôn tập nguyên hàm - tích phân.pdf",
+        "title": "3 11 Đề tổng ôn tập nguyên hàm - tích phân",
+        "sizeKb": 599.8,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/3 11 Đề tổng ôn tập nguyên hàm - tích phân.pdf"
+      },
+      {
+        "id": "mat12-3-10",
+        "filename": "3 12 Trắc nghiệm Đúng sai Nguyên hàm - tích phân.pdf",
+        "title": "3 12 Trắc nghiệm Đúng sai Nguyên hàm - tích phân",
+        "sizeKb": 661.0,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/3 12 Trắc nghiệm Đúng sai Nguyên hàm - tích phân.pdf"
+      },
+      {
+        "id": "mat12-3-11",
+        "filename": "3 13 Trả lời ngắn Nguyên hàm - Tích phân.pdf",
+        "title": "3 13 Trả lời ngắn Nguyên hàm - Tích phân",
+        "sizeKb": 879.9,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/3 13 Trả lời ngắn Nguyên hàm - Tích phân.pdf"
+      },
+      {
+        "id": "mat12-3-12",
+        "filename": "3 2 Bài toán chuyển động.pdf",
+        "title": "3 2 Bài toán chuyển động",
+        "sizeKb": 231.4,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/3 2 Bài toán chuyển động.pdf"
+      },
+      {
+        "id": "mat12-3-13",
+        "filename": "3 3 Tính diện tích hình phẳng (bài toán không hình vẽ).pdf",
+        "title": "3 3 Tính diện tích hình phẳng (bài toán không hình vẽ)",
+        "sizeKb": 257.9,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/3 3 Tính diện tích hình phẳng (bài toán không hình vẽ).pdf"
+      },
+      {
+        "id": "mat12-3-14",
+        "filename": "3 4 Tính diện tích hình phẳng (có hình vẽ).pdf",
+        "title": "3 4 Tính diện tích hình phẳng (có hình vẽ)",
+        "sizeKb": 715.2,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/3 4 Tính diện tích hình phẳng (có hình vẽ).pdf"
+      },
+      {
+        "id": "mat12-3-15",
+        "filename": "3 5 Bài toán thực tế - tính diện tích.pdf",
+        "title": "3 5 Bài toán thực tế - tính diện tích",
+        "sizeKb": 613.2,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/3 5 Bài toán thực tế - tính diện tích.pdf"
+      },
+      {
+        "id": "mat12-3-16",
+        "filename": "3 6 Tính thể tích khối tròn xoay (bài toán không hình vẽ).pdf",
+        "title": "3 6 Tính thể tích khối tròn xoay (bài toán không hình vẽ)",
+        "sizeKb": 563.9,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/3 6 Tính thể tích khối tròn xoay (bài toán không hình vẽ).pdf"
+      },
+      {
+        "id": "mat12-3-17",
+        "filename": "3 7 Tính thể tích khối tròn xoay.pdf",
+        "title": "3 7 Tính thể tích khối tròn xoay",
+        "sizeKb": 1615.5,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/3 7 Tính thể tích khối tròn xoay.pdf"
+      },
+      {
+        "id": "mat12-3-18",
+        "filename": "3 8 Tính thể tích khối tròn xoay quanh Oy.pdf",
+        "title": "3 8 Tính thể tích khối tròn xoay quanh Oy",
+        "sizeKb": 263.0,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/3 8 Tính thể tích khối tròn xoay quanh Oy.pdf"
+      },
+      {
+        "id": "mat12-3-19",
+        "filename": "3 9 Ôn tập dạng bài đúng sai chuyển động.pdf",
+        "title": "3 9 Ôn tập dạng bài đúng sai chuyển động",
+        "sizeKb": 4073.6,
+        "path": "materials/12/Chương IV. Nguyên Hàm Tích Phân/3 9 Ôn tập dạng bài đúng sai chuyển động.pdf"
+      }
+    ]
+  },
+  {
+    "chapter": "Chương V. Phương Pháp Tọa Độ Không Gian",
+    "icon": "box",
+    "count": 16,
+    "files": [
+      {
+        "id": "mat12-4-0",
+        "filename": "1 1 Tài liệu - Phương trình mặt phẳng (Phần 1).pdf",
+        "title": "1 1 Tài liệu - Phương trình mặt phẳng (Phần 1)",
+        "sizeKb": 428.6,
+        "path": "materials/12/Chương V. Phương Pháp Tọa Độ Không Gian/1 1 Tài liệu - Phương trình mặt phẳng (Phần 1).pdf"
+      },
+      {
+        "id": "mat12-4-1",
+        "filename": "1 2 Tài liệu - Phương trình mặt phẳng (Phần 2).pdf",
+        "title": "1 2 Tài liệu - Phương trình mặt phẳng (Phần 2)",
+        "sizeKb": 338.1,
+        "path": "materials/12/Chương V. Phương Pháp Tọa Độ Không Gian/1 2 Tài liệu - Phương trình mặt phẳng (Phần 2).pdf"
+      },
+      {
+        "id": "mat12-4-2",
+        "filename": "1 3 Tài liệu - Phương trình mặt phẳng (Phần 3).pdf",
+        "title": "1 3 Tài liệu - Phương trình mặt phẳng (Phần 3)",
+        "sizeKb": 279.1,
+        "path": "materials/12/Chương V. Phương Pháp Tọa Độ Không Gian/1 3 Tài liệu - Phương trình mặt phẳng (Phần 3).pdf"
+      },
+      {
+        "id": "mat12-4-3",
+        "filename": "2 1 Tài liệu - Phương trình đường thẳng (Phần 1) -.pdf",
+        "title": "2 1 Tài liệu - Phương trình đường thẳng (Phần 1) -",
+        "sizeKb": 609.1,
+        "path": "materials/12/Chương V. Phương Pháp Tọa Độ Không Gian/2 1 Tài liệu - Phương trình đường thẳng (Phần 1) -.pdf"
+      },
+      {
+        "id": "mat12-4-4",
+        "filename": "2 2 Tài liệu - Phương trình đường thẳng (Phần 2) -.pdf",
+        "title": "2 2 Tài liệu - Phương trình đường thẳng (Phần 2) -",
+        "sizeKb": 213.3,
+        "path": "materials/12/Chương V. Phương Pháp Tọa Độ Không Gian/2 2 Tài liệu - Phương trình đường thẳng (Phần 2) -.pdf"
+      },
+      {
+        "id": "mat12-4-5",
+        "filename": "2 3 Tài liệu - Phương trình đường thẳng (Phần 3) -.pdf",
+        "title": "2 3 Tài liệu - Phương trình đường thẳng (Phần 3) -",
+        "sizeKb": 186.9,
+        "path": "materials/12/Chương V. Phương Pháp Tọa Độ Không Gian/2 3 Tài liệu - Phương trình đường thẳng (Phần 3) -.pdf"
+      },
+      {
+        "id": "mat12-4-6",
+        "filename": "3 1 Tài liệu - Phương trình mặt cầu.pdf",
+        "title": "3 1 Tài liệu - Phương trình mặt cầu",
+        "sizeKb": 417.3,
+        "path": "materials/12/Chương V. Phương Pháp Tọa Độ Không Gian/3 1 Tài liệu - Phương trình mặt cầu.pdf"
+      },
+      {
+        "id": "mat12-4-7",
+        "filename": "3 2 Tài liệu - Phương trình mặt cầu (Phần 2).pdf",
+        "title": "3 2 Tài liệu - Phương trình mặt cầu (Phần 2)",
+        "sizeKb": 282.4,
+        "path": "materials/12/Chương V. Phương Pháp Tọa Độ Không Gian/3 2 Tài liệu - Phương trình mặt cầu (Phần 2).pdf"
+      },
+      {
+        "id": "mat12-4-8",
+        "filename": "3 3 Ôn tập phương trình mặt cầu - Dạng bài Đúng sai.pdf",
+        "title": "3 3 Ôn tập phương trình mặt cầu - Dạng bài Đúng sai",
+        "sizeKb": 397.2,
+        "path": "materials/12/Chương V. Phương Pháp Tọa Độ Không Gian/3 3 Ôn tập phương trình mặt cầu - Dạng bài Đúng sai.pdf"
+      },
+      {
+        "id": "mat12-4-9",
+        "filename": "3 4 Tài liệu - Ứng dụng thực tế mặt cầu.pdf",
+        "title": "3 4 Tài liệu - Ứng dụng thực tế mặt cầu",
+        "sizeKb": 302.4,
+        "path": "materials/12/Chương V. Phương Pháp Tọa Độ Không Gian/3 4 Tài liệu - Ứng dụng thực tế mặt cầu.pdf"
+      },
+      {
+        "id": "mat12-4-10",
+        "filename": "4 1 Tài liệu - Điểm thuộc đường thẳng.pdf",
+        "title": "4 1 Tài liệu - Điểm thuộc đường thẳng",
+        "sizeKb": 204.0,
+        "path": "materials/12/Chương V. Phương Pháp Tọa Độ Không Gian/4 1 Tài liệu - Điểm thuộc đường thẳng.pdf"
+      },
+      {
+        "id": "mat12-4-11",
+        "filename": "4 2 Tài liệu - Hình chiếu - Điểm đối xứng.pdf",
+        "title": "4 2 Tài liệu - Hình chiếu - Điểm đối xứng",
+        "sizeKb": 405.6,
+        "path": "materials/12/Chương V. Phương Pháp Tọa Độ Không Gian/4 2 Tài liệu - Hình chiếu - Điểm đối xứng.pdf"
+      },
+      {
+        "id": "mat12-4-12",
+        "filename": "4 3 Tài liệu - Bài toán Minmax liên quan đến hình chiếu của điểm_unlocked.pdf",
+        "title": "4 3 Tài liệu - Bài toán Minmax liên quan đến hình chiếu của điểm",
+        "sizeKb": 163.0,
+        "path": "materials/12/Chương V. Phương Pháp Tọa Độ Không Gian/4 3 Tài liệu - Bài toán Minmax liên quan đến hình chiếu của điểm_unlocked.pdf"
+      },
+      {
+        "id": "mat12-4-13",
+        "filename": "4 4 Tài liệu - Điểm và đường đặc biệt trong tam giác -_unlocked.pdf",
+        "title": "4 4 Tài liệu - Điểm và đường đặc biệt trong tam giác -",
+        "sizeKb": 132.2,
+        "path": "materials/12/Chương V. Phương Pháp Tọa Độ Không Gian/4 4 Tài liệu - Điểm và đường đặc biệt trong tam giác -_unlocked.pdf"
+      },
+      {
+        "id": "mat12-4-14",
+        "filename": "5.1-Phần 1 Đặt trục hình chóp.pdf",
+        "title": "5.1-Phần 1 Đặt trục hình chóp",
+        "sizeKb": 739.1,
+        "path": "materials/12/Chương V. Phương Pháp Tọa Độ Không Gian/5.1-Phần 1 Đặt trục hình chóp.pdf"
+      },
+      {
+        "id": "mat12-4-15",
+        "filename": "5.2-Đặt trục lăng trụ.pdf",
+        "title": "5.2-Đặt trục lăng trụ",
+        "sizeKb": 182.4,
+        "path": "materials/12/Chương V. Phương Pháp Tọa Độ Không Gian/5.2-Đặt trục lăng trụ.pdf"
+      }
+    ]
+  },
+  {
+    "chapter": "Chương VI. Xác Suất Có Điều Kiện",
+    "icon": "dice",
+    "count": 8,
+    "files": [
+      {
+        "id": "mat12-5-0",
+        "filename": "0 Ôn tập xác suất L11.pdf",
+        "title": "0 Ôn tập xác suất L11",
+        "sizeKb": 858.4,
+        "path": "materials/12/Chương VI. Xác Suất Có Điều Kiện/0 Ôn tập xác suất L11.pdf"
+      },
+      {
+        "id": "mat12-5-1",
+        "filename": "1 1 BTVN - Công thức tính xác suất có điều kiện.pdf",
+        "title": "1 1 BTVN - Công thức tính xác suất có điều kiện",
+        "sizeKb": 271.4,
+        "path": "materials/12/Chương VI. Xác Suất Có Điều Kiện/1 1 BTVN - Công thức tính xác suất có điều kiện.pdf"
+      },
+      {
+        "id": "mat12-5-2",
+        "filename": "1 2 BTVN - Tính xác suất theo công thức.pdf",
+        "title": "1 2 BTVN - Tính xác suất theo công thức",
+        "sizeKb": 167.4,
+        "path": "materials/12/Chương VI. Xác Suất Có Điều Kiện/1 2 BTVN - Tính xác suất theo công thức.pdf"
+      },
+      {
+        "id": "mat12-5-3",
+        "filename": "1 3 Tính xác suất theo định nghĩa và công thức (Phần 1).pdf",
+        "title": "1 3 Tính xác suất theo định nghĩa và công thức (Phần 1)",
+        "sizeKb": 635.2,
+        "path": "materials/12/Chương VI. Xác Suất Có Điều Kiện/1 3 Tính xác suất theo định nghĩa và công thức (Phần 1).pdf"
+      },
+      {
+        "id": "mat12-5-4",
+        "filename": "1 4 Tính xác suất theo định nghĩa - theo công thức (Phần 2).pdf",
+        "title": "1 4 Tính xác suất theo định nghĩa - theo công thức (Phần 2)",
+        "sizeKb": 291.0,
+        "path": "materials/12/Chương VI. Xác Suất Có Điều Kiện/1 4 Tính xác suất theo định nghĩa - theo công thức (Phần 2).pdf"
+      },
+      {
+        "id": "mat12-5-5",
+        "filename": "1 5 Tính xác suất theo bảng dữ liệu 2x2.pdf",
+        "title": "1 5 Tính xác suất theo bảng dữ liệu 2x2",
+        "sizeKb": 490.0,
+        "path": "materials/12/Chương VI. Xác Suất Có Điều Kiện/1 5 Tính xác suất theo bảng dữ liệu 2x2.pdf"
+      },
+      {
+        "id": "mat12-5-6",
+        "filename": "2 1 Công thức xác suất toàn phần.pdf",
+        "title": "2 1 Công thức xác suất toàn phần",
+        "sizeKb": 538.4,
+        "path": "materials/12/Chương VI. Xác Suất Có Điều Kiện/2 1 Công thức xác suất toàn phần.pdf"
+      },
+      {
+        "id": "mat12-5-7",
+        "filename": "2 2 Công thức Bayes.pdf",
+        "title": "2 2 Công thức Bayes",
+        "sizeKb": 345.4,
+        "path": "materials/12/Chương VI. Xác Suất Có Điều Kiện/2 2 Công thức Bayes.pdf"
+      }
+    ]
+  }
+]

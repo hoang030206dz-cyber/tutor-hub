@@ -211,3 +211,32 @@ body {
     padding: 0 !important;
   }
 }
+
+/* Live Teaching & Interactive Board */
+.active-tool {
+  background-color: #4f46e5 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px -1px rgba(79, 70, 229, 0.4);
+}
+
+.dark .active-tool {
+  background-color: #6366f1 !important;
+  color: #ffffff !important;
+}
+
+.active-width {
+  background-color: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+#live-teaching-workspace.fullscreen-mode {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  width: 100vw;
+  height: 100vh;
+  background-color: #090d16;
+  border-radius: 0;
+  padding: 12px;
+}
+
