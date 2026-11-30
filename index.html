@@ -50,7 +50,7 @@
 
   <!-- TOP HEADER -->
   <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#111726]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="w-full px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <!-- Logo & Branding (Clean Minimalist Monochrome) -->
         <div class="flex items-center gap-3">
@@ -117,14 +117,14 @@
 
     <!-- CLASS SELECTOR BAR (4 Lớp Học + Tab Tổng Quan) -->
     <div class="bg-white/80 dark:bg-[#111726]/80 border-t border-slate-200 dark:border-slate-800 px-4 sm:px-6 lg:px-8 py-2">
-      <div class="max-w-7xl mx-auto flex items-center justify-between overflow-x-auto no-scrollbar gap-2" id="class-tabs-container">
+      <div class="w-full flex items-center justify-between overflow-x-auto no-scrollbar gap-2" id="class-tabs-container">
         <!-- Dynamically injected class buttons -->
       </div>
     </div>
   </header>
 
   <!-- MAIN WRAPPER -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <main class="flex-1 w-full px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6">
 
     <!-- PARENT PORTAL VIEW (CỔNG THÔNG TIN DÀNH CHO PHỤ HUYNH) -->
     <div id="parent-portal-view" class="hidden space-y-6 animate-fade-in">
@@ -568,7 +568,7 @@
         </div>
 
         <!-- MAIN SPLIT WORKSPACE -->
-        <div class="flex flex-1 min-h-[700px] overflow-hidden relative">
+        <div class="flex flex-1 min-h-[720px] lg:min-h-[calc(100vh-175px)] overflow-hidden relative">
           
           <!-- SIDEBAR: 108 TOÁN 12 TOPICS -->
           <aside id="lt-sidebar" class="w-80 sm:w-88 border-r border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 p-3 sm:p-4 flex flex-col shrink-0 transition-all z-20">
@@ -716,6 +716,12 @@
                     <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
+
+                <!-- Fit Width Button -->
+                <button onclick="LiveTeaching.fitWidth()" class="p-1.5 sm:px-2 sm:py-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 cursor-pointer text-xs font-semibold flex items-center gap-1 shadow-2xs" title="Căn chỉnh vừa chiều ngang màn hình (Phím W)">
+                  <i data-lucide="move-horizontal" class="w-3.5 h-3.5 text-indigo-500"></i>
+                  <span class="hidden xl:inline">Vừa Ngang</span>
+                </button>
 
                 <!-- Quick Save PDF Button on Toolbar -->
                 <button onclick="LiveTeaching.exportFullPdf()" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1 cursor-pointer transition-all shadow-xs" title="Lưu file PDF có chữ viết (Ctrl+S)">
@@ -1634,7 +1640,7 @@
 
   <!-- FOOTER -->
   <footer class="mt-auto border-t border-slate-200/80 dark:border-slate-800/80 py-4 text-center text-xs text-slate-500 dark:text-slate-400 no-print">
-    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div class="w-full px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
       <div>TutorHub • Thiết kế tối giản dành riêng cho gia sư</div>
       <div class="flex items-center gap-4">
         <span>Bảo mật dữ liệu trên máy</span>

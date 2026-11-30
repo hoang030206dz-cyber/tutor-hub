@@ -837,6 +837,7 @@ const LiveTeaching = {
     this.renderCatalog();
     this.setupEventListeners();
     this.setupShortcuts();
+    this.setupWindowListeners();
     
     // Auto-open first document if not yet loaded
     if (!this.currentDoc && MATH_12_CATALOG[0] && MATH_12_CATALOG[0].files[0]) {
@@ -1138,8 +1139,11 @@ const LiveTeaching = {
     const drawCanvas = this.elements.drawCanvas;
     if (!pdfCanvas || !drawCanvas) return;
 
-    const width = 1200 * this.zoom;
-    const height = 800 * this.zoom;
+    const viewport = this.elements.viewport;
+    const availWidth = viewport && viewport.clientWidth > 100 ? (viewport.clientWidth - 40) : 1400;
+    const baseWidth = Math.max(1200, availWidth);
+    const width = Math.round(baseWidth * (this.zoom / 1.25));
+    const height = Math.max(850, Math.round(width * 0.62));
     const dpr = window.devicePixelRatio || 1;
 
     pdfCanvas.width = width * dpr;
@@ -1615,6 +1619,28 @@ const LiveTeaching = {
   zoomOut() { this.setZoom(this.zoom - 0.2); },
   zoomReset() { this.setZoom(1.25); },
 
+  async fitWidth() {
+    const viewport = this.elements.viewport;
+    if (!viewport) return;
+    const availWidth = Math.max(600, (viewport.clientWidth > 100 ? viewport.clientWidth - 48 : 1200));
+
+    if (this.mode === 'pdf' && this.pdfDoc) {
+      try {
+        const page = await this.pdfDoc.getPage(this.currentPage);
+        const naturalWidth = page.getViewport({ scale: 1.0 }).width;
+        const targetZoom = (availWidth / naturalWidth) / 1.5;
+        this.setZoom(parseFloat(Math.max(0.6, Math.min(3.0, targetZoom)).toFixed(2)));
+        this.showToast(`📐 Đã căn vừa chiều ngang (${Math.round(this.zoom * 100)}%)`, 'info');
+      } catch (e) {
+        this.setZoom(1.35);
+      }
+    } else {
+      this.setZoom(1.25);
+      this.renderBoardBackground();
+      this.showToast('📐 Đã căn bảng vừa chiều rộng màn hình', 'info');
+    }
+  },
+
   // Undo & Redo
   undo() {
     const strokes = this.annotations[this.currentPage] || [];
@@ -1788,7 +1814,34 @@ const LiveTeaching = {
     const sidebar = this.elements.sidebar;
     if (sidebar) {
       sidebar.classList.toggle('hidden');
+      setTimeout(() => {
+        if (this.mode !== 'pdf') {
+          this.renderBoardBackground();
+        }
+      }, 150);
     }
+  },
+
+  setupWindowListeners() {
+    document.addEventListener('fullscreenchange', () => {
+      const container = this.elements.container;
+      if (!document.fullscreenElement && container) {
+        container.classList.remove('fullscreen-mode');
+      }
+      setTimeout(() => {
+        if (this.mode !== 'pdf') this.renderBoardBackground();
+      }, 100);
+    });
+
+    window.addEventListener('resize', () => {
+      if (this.resizeTimer) clearTimeout(this.resizeTimer);
+      this.resizeTimer = setTimeout(() => {
+        const pane = document.getElementById('tab-content-live-teaching');
+        if (pane && !pane.classList.contains('hidden') && this.mode !== 'pdf') {
+          this.renderBoardBackground();
+        }
+      }, 250);
+    });
   },
 
   setupShortcuts() {
@@ -1824,6 +1877,8 @@ const LiveTeaching = {
         this.setTool('circle');
       } else if (e.key === 't' || e.key === 'T') {
         this.setTool('text');
+      } else if (e.key === 'w' || e.key === 'W') {
+        this.fitWidth();
       } else if (e.key === 'f' || e.key === 'F') {
         this.toggleFullscreen();
       } else if (e.key === 'ArrowRight' || e.key === 'PageDown') {
