@@ -796,5 +796,12 @@
         "path": "materials/12/Chương VI. Xác Suất Có Điều Kiện/2 2 Công thức Bayes.pdf"
       }
     ]
+  },
+  {
+    "chapter": "Chương VII. Đề",
+    "icon": "file-text",
+    "count": 0,
+    "isCustom": true,
+    "files": []
   }
 ]

@@ -538,6 +538,13 @@
               <input type="file" id="lt-file-input" accept="application/pdf" class="hidden">
             </label>
 
+            <!-- Upload Exam into Chapter VII -->
+            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-indigo-300 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-xs font-bold shadow-2xs transition-all" title="Đẩy file đề thi PDF vào danh mục Chương VII">
+              <i data-lucide="file-plus" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
+              <span>+ Đẩy Đề Vào Chương VII</span>
+              <input type="file" id="lt-exam-upload-input" accept="application/pdf" multiple class="hidden" onchange="LiveTeaching.handleExamUpload(event)">
+            </label>
+
             <!-- Whiteboard / Chalkboard switcher -->
             <button onclick="LiveTeaching.openBoard('whiteboard', 'Bảng Trắng Trực Tuyến')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold shadow-2xs cursor-pointer" title="Chuyển sang Bảng Trắng viết nháp">
               <i data-lucide="square" class="w-3.5 h-3.5 text-slate-400"></i>
@@ -578,7 +585,7 @@
                   <i data-lucide="library" class="w-3.5 h-3.5 text-indigo-500"></i>
                   <span>Thư Viện 108 Bài Toán 12</span>
                 </span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">6 Chương</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300" id="lt-chapter-badge">7 Chương</span>
               </div>
 
               <!-- Search Bar -->
@@ -589,13 +596,14 @@
 
               <!-- Chapter Filter Select -->
               <select id="lt-chapter-filter" class="w-full px-2.5 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-medium">
-                <option value="all">📚 Tất Cả Các Chương (108 bài)</option>
+                <option value="all">📚 Tất Cả Các Chương</option>
                 <option value="Chương I. Hàm Số">Chương 1: Hàm Số (42 bài)</option>
                 <option value="Chương II. Hệ Trục Tọa Độ Không Gian">Chương 2: Hệ Trục Oxyz (19 bài)</option>
                 <option value="Chương III. Mẫu Số Liệu Nghép Nhóm">Chương 3: Thống Kê Ghép Nhóm (3 bài)</option>
                 <option value="Chương IV. Nguyên Hàm Tích Phân">Chương 4: Nguyên Hàm - Tích Phân (20 bài)</option>
                 <option value="Chương V. Phương Pháp Tọa Độ Không Gian">Chương 5: PP Tọa Độ Oxyz (16 bài)</option>
                 <option value="Chương VI. Xác Suất Có Điều Kiện">Chương 6: Xác Suất Có Điều Kiện (8 bài)</option>
+                <option value="Chương VII. Đề">Chương 7: Đề Thi (Tự đẩy đề lên)</option>
               </select>
             </div>
 

@@ -801,8 +801,124 @@ const MATH_12_CATALOG = [
         "path": "materials/12/Chương VI. Xác Suất Có Điều Kiện/2 2 Công thức Bayes.pdf"
       }
     ]
+  },
+  {
+    "chapter": "Chương VII. Đề",
+    "icon": "file-text",
+    "count": 0,
+    "isCustom": true,
+    "files": []
   }
 ];
+
+// IndexedDB Storage for Chapter VII custom exams
+const ExamStorage = {
+  dbName: 'TutorHub_ExamsDB',
+  storeName: 'exams',
+  db: null,
+
+  async getDB() {
+    if (this.db) return this.db;
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open(this.dbName, 1);
+      request.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(this.storeName)) {
+          db.createObjectStore(this.storeName, { keyPath: 'id' });
+        }
+      };
+      request.onsuccess = (e) => {
+        this.db = e.target.result;
+        resolve(this.db);
+      };
+      request.onerror = (e) => {
+        console.error('IndexedDB open error:', e);
+        reject(e);
+      };
+    });
+  },
+
+  async getAllExams() {
+    try {
+      const db = await this.getDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(this.storeName, 'readonly');
+        const store = tx.objectStore(this.storeName);
+        const req = store.getAll();
+        req.onsuccess = () => {
+          const list = (req.result || []).map(item => ({
+            id: item.id,
+            filename: item.filename,
+            title: item.title,
+            sizeKb: item.sizeKb,
+            path: item.path || `materials/12/Chương VII. Đề/${item.filename}`,
+            date: item.date,
+            isCustom: true
+          }));
+          resolve(list);
+        };
+        req.onerror = () => resolve([]);
+      });
+    } catch (err) {
+      console.warn('ExamStorage getAllExams error:', err);
+      return [];
+    }
+  },
+
+  async saveExam(examObj) {
+    try {
+      const db = await this.getDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(this.storeName, 'readwrite');
+        const store = tx.objectStore(this.storeName);
+        const req = store.put(examObj);
+        req.onsuccess = () => resolve(true);
+        req.onerror = (e) => reject(e);
+      });
+    } catch (err) {
+      console.error('ExamStorage saveExam error:', err);
+      throw err;
+    }
+  },
+
+  async getExamData(id) {
+    try {
+      const db = await this.getDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(this.storeName, 'readonly');
+        const store = tx.objectStore(this.storeName);
+        const req = store.get(id);
+        req.onsuccess = () => {
+          if (req.result && req.result.data) {
+            resolve(req.result.data);
+          } else {
+            resolve(null);
+          }
+        };
+        req.onerror = () => resolve(null);
+      });
+    } catch (err) {
+      console.warn('ExamStorage getExamData error:', err);
+      return null;
+    }
+  },
+
+  async deleteExam(id) {
+    try {
+      const db = await this.getDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(this.storeName, 'readwrite');
+        const store = tx.objectStore(this.storeName);
+        const req = store.delete(id);
+        req.onsuccess = () => resolve(true);
+        req.onerror = (e) => reject(e);
+      });
+    } catch (err) {
+      console.error('ExamStorage deleteExam error:', err);
+      return false;
+    }
+  }
+};
 
 const LiveTeaching = {
   pdfDoc: null,
@@ -832,9 +948,10 @@ const LiveTeaching = {
   // DOM Elements cache
   elements: {},
   
-  init() {
+  async init() {
     this.cacheElements();
-    this.renderCatalog();
+    await this.loadCustomExams();
+    this.renderCatalog(this.elements.chapterFilter?.value || 'all', this.elements.searchInput?.value || '');
     this.setupEventListeners();
     this.setupShortcuts();
     this.setupWindowListeners();
@@ -843,6 +960,29 @@ const LiveTeaching = {
     if (!this.currentDoc && MATH_12_CATALOG[0] && MATH_12_CATALOG[0].files[0]) {
       const firstDoc = MATH_12_CATALOG[0].files[0];
       this.openDocument(firstDoc.path, firstDoc.title, null, firstDoc.id);
+    }
+  },
+
+  async loadCustomExams() {
+    try {
+      const exams = await ExamStorage.getAllExams();
+      const ch7 = MATH_12_CATALOG.find(c => c.chapter === 'Chương VII. Đề');
+      if (ch7) {
+        ch7.files = exams;
+        ch7.count = exams.length;
+      }
+      this.updateChapterBadge();
+    } catch (err) {
+      console.warn('Error loading custom exams:', err);
+    }
+  },
+
+  updateChapterBadge() {
+    const badge = document.getElementById('lt-chapter-badge');
+    if (badge) {
+      const ch7 = MATH_12_CATALOG.find(c => c.chapter === 'Chương VII. Đề');
+      const examCount = ch7 ? ch7.files.length : 0;
+      badge.textContent = `7 Chương (${108 + examCount} bài/đề)`;
     }
   },
 
@@ -878,10 +1018,94 @@ const LiveTeaching = {
     MATH_12_CATALOG.forEach(ch => {
       if (filterChapter !== 'all' && ch.chapter !== filterChapter) return;
       
+      const isCh7 = ch.chapter === 'Chương VII. Đề';
+
       const matchingFiles = ch.files.filter(f => {
         return !query || f.title.toLowerCase().includes(query) || ch.chapter.toLowerCase().includes(query);
       });
 
+      // Special handling for Chapter VII: Đề
+      if (isCh7) {
+        if (query && !ch.chapter.toLowerCase().includes(query) && matchingFiles.length === 0) {
+          return;
+        }
+        totalMatches += (matchingFiles.length || 1);
+
+        html += `
+          <div class="mb-4">
+            <div class="flex items-center justify-between px-2 py-1.5 rounded-lg bg-indigo-50/80 dark:bg-indigo-950/60 mb-2 border border-indigo-200 dark:border-indigo-800">
+              <span class="text-xs font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5 truncate">
+                <i data-lucide="${ch.icon}" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate">${ch.chapter}</span>
+              </span>
+              <div class="flex items-center gap-1.5">
+                <label class="cursor-pointer text-[10px] px-2 py-0.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white font-bold flex items-center gap-1 shadow-2xs transition-all active:scale-95" title="Đẩy file đề thi PDF vào Chương VII">
+                  <i data-lucide="plus" class="w-3 h-3"></i>
+                  <span>Thêm Đề</span>
+                  <input type="file" accept="application/pdf" multiple class="hidden" onchange="LiveTeaching.handleExamUpload(event)">
+                </label>
+                <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-200 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 font-semibold">${ch.files.length} đề</span>
+              </div>
+            </div>
+        `;
+
+        if (matchingFiles.length === 0) {
+          html += `
+            <div class="p-4 rounded-xl border border-dashed border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-800/40 text-center space-y-2.5">
+              <div class="w-9 h-9 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
+                <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-slate-800 dark:text-slate-200">Chưa có đề thi nào trong Chương VII</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Bấm nút bên dưới để chọn các file đề PDF từ máy tính của bạn</p>
+              </div>
+              <label class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition-all shadow-xs active:scale-95">
+                <i data-lucide="file-plus" class="w-3.5 h-3.5"></i>
+                <span>+ Đẩy File Đề Lên Ngay</span>
+                <input type="file" accept="application/pdf" multiple class="hidden" onchange="LiveTeaching.handleExamUpload(event)">
+              </label>
+            </div>
+          </div>
+          `;
+          return;
+        }
+
+        html += `<div class="space-y-1.5">`;
+        matchingFiles.forEach(f => {
+          const isCurrent = this.currentDoc && (this.currentDoc.id === f.id || this.currentDoc.path === f.path);
+          const safeTitle = f.title.replace(/'/g, "\'");
+          html += `
+            <div class="group flex items-center justify-between p-2 rounded-xl border transition-all text-xs cursor-pointer ${
+              isCurrent 
+                ? 'bg-indigo-50/80 border-indigo-400 dark:bg-indigo-950/40 dark:border-indigo-600 shadow-xs' 
+                : 'bg-white dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-700/60 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+            }" onclick="LiveTeaching.openDocument('${f.path}', '${safeTitle}', null, '${f.id}')">
+              <div class="flex-1 min-w-0 pr-2">
+                <div class="font-medium text-slate-800 dark:text-slate-200 truncate ${isCurrent ? 'font-bold text-indigo-600 dark:text-indigo-400' : ''}" title="${f.title}">
+                  ${f.title}
+                </div>
+                <div class="text-[10px] text-slate-400 mt-0.5 flex items-center gap-2">
+                  <span>PDF • ${f.sizeKb} KB</span>
+                  ${f.date ? `<span>• ${f.date}</span>` : ''}
+                  ${isCurrent ? '<span class="text-emerald-600 dark:text-emerald-400 font-bold">● Đang mở</span>' : ''}
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="event.stopPropagation(); LiveTeaching.deleteExam('${f.id}')" class="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition-all cursor-pointer" title="Xóa đề này khỏi danh mục">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+                <button class="p-1.5 rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-950/80 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white transition-all" title="Mở dạy ngay">
+                  <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        });
+        html += `</div></div>`;
+        return;
+      }
+
+      // Normal Chapters I - VI
       if (matchingFiles.length === 0) return;
       totalMatches += matchingFiles.length;
 
@@ -898,8 +1122,8 @@ const LiveTeaching = {
       `;
 
       matchingFiles.forEach(f => {
-        const isCurrent = this.currentDoc && this.currentDoc.path === f.path;
-        const safeTitle = f.title.replace(/'/g, "\\'");
+        const isCurrent = this.currentDoc && (this.currentDoc.id === f.id || this.currentDoc.path === f.path);
+        const safeTitle = f.title.replace(/'/g, "\'");
         html += `
           <div class="group flex items-center justify-between p-2 rounded-xl border transition-all text-xs cursor-pointer ${
             isCurrent 
@@ -933,7 +1157,7 @@ const LiveTeaching = {
         <div class="py-10 text-center text-slate-400 dark:text-slate-500 text-xs">
           <i data-lucide="file-question" class="w-8 h-8 mx-auto mb-2 opacity-50"></i>
           <p>Không tìm thấy tài liệu phù hợp.</p>
-          <p class="text-[11px] text-slate-500 mt-1">Thử gõ từ khóa khác hoặc bấm nút mở PDF từ máy.</p>
+          <p class="text-[11px] text-slate-500 mt-1">Thử gõ từ khóa khác hoặc bấm nút đẩy đề thi lên.</p>
         </div>
       `;
     }
@@ -942,7 +1166,6 @@ const LiveTeaching = {
     if (window.lucide) lucide.createIcons();
   },
 
-  // Load PDF Data dynamically via script injection (Zero CORS restriction on file:///)
   loadPdfDataFromCacheOrScript(docId) {
     return new Promise((resolve) => {
       window.__PDF_CACHE__ = window.__PDF_CACHE__ || {};
@@ -1052,6 +1275,11 @@ const LiveTeaching = {
             break;
           }
         }
+      }
+
+      // Check if custom exam from Chapter VII and retrieve data from ExamStorage
+      if (!dataBuffer && docId && docId.startsWith('mat12-exam-')) {
+        dataBuffer = await ExamStorage.getExamData(docId);
       }
 
       // Always try offline zero-CORS script loader first if docId exists
@@ -1887,6 +2115,106 @@ const LiveTeaching = {
         this.prevPage();
       }
     });
+  },
+
+  async handleExamUpload(e) {
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
+
+    const pdfFiles = files.filter(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
+    if (pdfFiles.length === 0) {
+      this.showToast('Vui lòng chọn file tài liệu định dạng PDF (.pdf)', 'warning');
+      return;
+    }
+
+    this.showLoading(true);
+    let successCount = 0;
+    let lastUploaded = null;
+
+    for (const file of pdfFiles) {
+      try {
+        const buffer = await file.arrayBuffer();
+        const id = `mat12-exam-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`;
+        const title = file.name.replace(/\.pdf$/i, '').trim();
+        const sizeKb = parseFloat((file.size / 1024).toFixed(1));
+        const examObj = {
+          id: id,
+          filename: file.name,
+          title: title,
+          sizeKb: sizeKb,
+          path: `materials/12/Chương VII. Đề/${file.name}`,
+          date: new Date().toLocaleDateString('vi-VN'),
+          data: buffer
+        };
+
+        await ExamStorage.saveExam(examObj);
+        
+        // Add to Chapter VII in MATH_12_CATALOG
+        const ch7 = MATH_12_CATALOG.find(c => c.chapter === 'Chương VII. Đề');
+        if (ch7) {
+          ch7.files.push({
+            id: examObj.id,
+            filename: examObj.filename,
+            title: examObj.title,
+            sizeKb: examObj.sizeKb,
+            path: examObj.path,
+            date: examObj.date,
+            isCustom: true
+          });
+          ch7.count = ch7.files.length;
+        }
+
+        successCount++;
+        lastUploaded = examObj;
+      } catch (err) {
+        console.error('Error uploading exam file:', err);
+      }
+    }
+
+    this.showLoading(false);
+    e.target.value = ''; // Reset file input
+
+    if (successCount > 0) {
+      this.showToast(`✅ Đã đẩy ${successCount} file đề vào Chương VII thành công!`, 'success', 3500);
+      this.updateChapterBadge();
+
+      // Switch filter to Chapter VII to display the new exams
+      if (this.elements.chapterFilter) {
+        this.elements.chapterFilter.value = 'Chương VII. Đề';
+      }
+      this.renderCatalog('Chương VII. Đề', '');
+
+      // Open the last uploaded exam right away
+      if (lastUploaded) {
+        this.openDocument(lastUploaded.path, lastUploaded.title, lastUploaded.data, lastUploaded.id);
+      }
+    } else {
+      this.showToast('Không thể lưu file đề thi. Vui lòng thử lại.', 'warning');
+    }
+  },
+
+  async deleteExam(id) {
+    const ch7 = MATH_12_CATALOG.find(c => c.chapter === 'Chương VII. Đề');
+    const exam = ch7?.files.find(f => f.id === id);
+    const title = exam ? exam.title : 'đề thi';
+
+    if (!confirm(`Bạn có chắc chắn muốn xóa "${title}" khỏi Chương VII không?`)) {
+      return;
+    }
+
+    try {
+      await ExamStorage.deleteExam(id);
+      if (ch7) {
+        ch7.files = ch7.files.filter(f => f.id !== id);
+        ch7.count = ch7.files.length;
+      }
+      this.showToast(`🗑️ Đã xóa "${title}" khỏi Chương VII`, 'info');
+      this.updateChapterBadge();
+      this.renderCatalog(this.elements.chapterFilter?.value || 'all', this.elements.searchInput?.value || '');
+    } catch (err) {
+      console.error('Error deleting exam:', err);
+      this.showToast('Lỗi khi xóa file đề thi', 'warning');
+    }
   },
 
   showLoading(show) {
