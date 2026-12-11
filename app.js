@@ -1755,7 +1755,7 @@ function setupEventListeners() {
       if (targetTab === 'exams') {
         btnAddSession?.classList.add('hidden');
         btnAddExam?.classList.remove('hidden');
-      } else if (targetTab === 'live-teaching') {
+      } else if (targetTab === 'live-teaching' || targetTab === 'geometry-sim') {
         btnAddSession?.classList.add('hidden');
         btnAddExam?.classList.add('hidden');
       } else {
@@ -1770,6 +1770,9 @@ function setupEventListeners() {
       if (targetTab === 'exams') renderExams();
       if (targetTab === 'live-teaching') {
         if (window.LiveTeaching) LiveTeaching.init();
+      }
+      if (targetTab === 'geometry-sim') {
+        if (window.GeometrySim) GeometrySim.init();
       }
     });
   });
