@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ôn Tập Hình Học Toán 8 (HK1) — Mô Phỏng Trực Quan</title>
+  <meta name="theme-color" content="#059669">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            neutral: { 850: '#172033', 950: '#090d16' }
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-[#090d16] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- CLEAN HEADER FOR PARENTS & STUDENTS -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#111726]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="w-full px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-14 sm:h-16 gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-xs">
+            <i data-lucide="shapes" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">Hình Học Toán 8 • Học Kì I</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Tài liệu học trực quan</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Sổ tay Note lý thuyết & Mô phỏng từng bước Bài 1 – Bài 12</p>
+          </div>
+        </div>
+
+        <button id="btn-toggle-theme" title="Đổi giao diện sáng/tối" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer">
+          <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 w-full px-3 sm:px-6 lg:px-8 py-4 sm:py-5">
+    <div class="bg-white dark:bg-[#111726] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+      <!-- TOP BAR -->
+      <div class="p-3 sm:p-4 bg-slate-50 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs text-slate-600 dark:text-slate-300 font-medium">
+          👋 <strong>Hướng dẫn học sinh:</strong> Chọn bài ở cột bên trái, kéo các điểm màu xanh trên hình và bấm <strong>"Bước tiếp ▶"</strong> để xem giải thích từng dòng.
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button onclick="GeometrySim.switchMode('problems')" data-mode="problems" class="gs-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-xs transition-all cursor-pointer flex items-center gap-1.5">
+            <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+            <span>Mô Phỏng Bài 1–12</span>
+          </button>
+          <button onclick="GeometrySim.switchMode('quads')" data-mode="quads" class="gs-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer flex items-center gap-1.5">
+            <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+            <span>Sơ Đồ 6 Tứ Giác</span>
+          </button>
+          <button onclick="GeometrySim.switchMode('tools')" data-mode="tools" class="gs-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>8 Công Cụ Vàng & Từ Khóa</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MODE 1: INTERACTIVE PROBLEMS 1-12 -->
+      <div id="gs-mode-problems" class="flex flex-col lg:flex-row min-h-[680px]">
+        <!-- Left Sidebar: Problem Selector -->
+        <aside class="w-full lg:w-72 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 p-3 flex flex-col gap-3 shrink-0">
+          <div>
+            <label class="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 block mb-1">Lộ trình học theo 3 vòng</label>
+            <select id="gs-round-filter" onchange="GeometrySim.renderProblemList()" class="w-full px-2.5 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-semibold">
+              <option value="all">📚 Tất cả 12 bài (Theo thứ tự)</option>
+              <option value="1">🟢 Vòng 1: Lấy điểm chắc chắn</option>
+              <option value="2">🟡 Vòng 2: Nâng lên trung bình</option>
+              <option value="3">🔴 Vòng 3: Câu phân loại</option>
+            </select>
+          </div>
+          <div id="gs-problem-list" class="flex-1 overflow-y-auto space-y-1.5 max-h-60 lg:max-h-[620px] pr-1"></div>
+        </aside>
+
+        <!-- Center & Right: Canvas + Step-by-Step Guide -->
+        <div class="flex-1 grid grid-cols-1 xl:grid-cols-12 gap-4 p-4">
+          <!-- Interactive Canvas Column -->
+          <div class="xl:col-span-7 flex flex-col gap-3">
+            <!-- Problem Statement -->
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 id="gs-prob-title" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Bài 1</h3>
+                <span id="gs-prob-level" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">DỄ</span>
+              </div>
+              <p id="gs-prob-statement" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+            </div>
+
+            <!-- Canvas Toolbar -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button id="gs-btn-aux" onclick="GeometrySim.toggleAuxLines()" class="px-2.5 py-1.5 rounded-xl border border-amber-400 bg-amber-100 text-amber-800 text-xs font-bold cursor-pointer transition-all">
+                  Đường phụ (Cam)
+                </button>
+                <button id="gs-btn-marks" onclick="GeometrySim.toggleMarks()" class="px-2.5 py-1.5 rounded-xl border border-indigo-400 bg-indigo-100 text-indigo-800 text-xs font-bold cursor-pointer transition-all">
+                  Ký hiệu ⊥ / =
+                </button>
+                <button id="gs-btn-sketch" onclick="GeometrySim.toggleSketchMode()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer transition-all">
+                  ✏️ Bút chỉ đỏ
+                </button>
+                <button onclick="GeometrySim.clearSketch()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 text-xs font-semibold cursor-pointer">
+                  Xóa nét vẽ
+                </button>
+              </div>
+              <button onclick="GeometrySim.resetGeometryState()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 text-xs font-semibold cursor-pointer flex items-center gap-1">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Đặt lại hình</span>
+              </button>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-2 flex flex-col items-center justify-center shadow-inner">
+              <canvas id="gs-canvas" class="rounded-xl touch-none" style="cursor: grab;"></canvas>
+              <div class="w-full mt-2 px-2 py-1.5 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 text-[11px] font-medium text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+                <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 shrink-0"></i>
+                <span id="gs-drag-hint">Kéo các điểm màu xanh trên hình để tương tác trực tiếp!</span>
+              </div>
+            </div>
+
+            <!-- Extra interactive controls -->
+            <div id="gs-extra-controls" class="hidden"></div>
+          </div>
+
+          <!-- Right Column: Step-by-Step Proof & Reverse Thinking -->
+          <div class="xl:col-span-5 flex flex-col gap-3">
+            <div id="gs-parts-tabs" class="flex flex-wrap gap-1.5"></div>
+
+            <div class="p-3 rounded-2xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-1.5">
+              <div class="text-xs font-extrabold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                <span>Tư duy ngược / Gợi ý dễ hiểu</span>
+              </div>
+              <p id="gs-hint-box" class="text-xs text-amber-900 dark:text-amber-200 leading-relaxed"></p>
+              <div id="gs-tools-badges" class="flex flex-wrap gap-1 pt-1"></div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Trình chiếu từng bước chứng minh</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="GeometrySim.prevStep()" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-xs font-bold cursor-pointer">◀ Bước trước</button>
+                <button onclick="GeometrySim.nextStep()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shadow-2xs">Bước tiếp ▶</button>
+              </div>
+            </div>
+
+            <div id="gs-steps-list" class="space-y-2 flex-1 overflow-y-auto max-h-[420px] pr-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE 2: 6 QUADRILATERALS MINDMAP -->
+      <div id="gs-mode-quads" class="hidden p-4 sm:p-6 space-y-5">
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+          <strong>💡 Mẹo học:</strong> Không cần học thuộc hết một lượt. Đặt bảng này kế bên khi làm bài để tự tra <em>“Đề cho gì ⇒ Chọn dấu hiệu nào”</em>. Các ý có dấu <strong>★</strong> là cách hay dùng nhất!
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2">
+            <div class="text-xs font-bold uppercase text-slate-500 mb-2">Chọn 1 trong 6 loại tứ giác:</div>
+            <div id="gs-quad-buttons" class="flex flex-col gap-2"></div>
+          </div>
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-12 gap-4 bg-slate-50 dark:bg-slate-800/40 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <div class="md:col-span-5 flex flex-col items-center justify-center bg-white dark:bg-slate-900 rounded-xl p-2 border border-slate-200 dark:border-slate-700">
+              <canvas id="gs-quad-canvas" class="rounded-lg"></canvas>
+            </div>
+            <div id="gs-quad-detail" class="md:col-span-7"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE 3: 8 GOLDEN TOOLS & KEYWORDS -->
+      <div id="gs-mode-tools" class="hidden p-4 sm:p-6 space-y-6">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+            <i data-lucide="award" class="w-4 h-4 text-amber-500"></i>
+            <span>Tám “Công Cụ Vàng” Trong Bộ Đề (Toán 7 + Toán 8 HK1)</span>
+          </h3>
+          <div id="gs-tools-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3"></div>
+        </div>
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+            <i data-lucide="languages" class="w-4 h-4 text-indigo-500"></i>
+            <span>Bảng Dịch “Từ Khóa Đề Bài ➔ Nghĩ Ngay Đến Gì?”</span>
+          </h3>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300">
+                  <th class="py-2.5 px-3">Đọc đề thấy cụm từ...</th>
+                  <th class="py-2.5 px-3">Cách vẽ hình</th>
+                  <th class="py-2.5 px-3">Nghĩ ngay đến...</th>
+                </tr>
+              </thead>
+              <tbody id="gs-keywords-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-auto border-t border-slate-200/80 dark:border-slate-800/80 py-3 text-center text-xs text-slate-500 dark:text-slate-400">
+    Tài liệu Gia sư • Ôn tập Hình học Toán 8 (HK1) trực quan cho học sinh
+  </footer>
+
+  <script src="geometry_sim.js?v=20261211_01"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Theme toggle
+      const html = document.documentElement;
+      const savedTheme = localStorage.getItem('tutorhub_theme');
+      if (savedTheme === 'dark') {
+        html.classList.add('dark');
+        html.classList.remove('light');
+      }
+      document.getElementById('btn-toggle-theme')?.addEventListener('click', () => {
+        const isDark = html.classList.toggle('dark');
+        html.classList.toggle('light', !isDark);
+        localStorage.setItem('tutorhub_theme', isDark ? 'dark' : 'light');
+        if (window.GeometrySim) {
+          if (GeometrySim.activeMode === 'problems') GeometrySim.drawCurrentProblem();
+          if (GeometrySim.activeMode === 'quads') GeometrySim.selectQuad(GeometrySim.state.selectedQuadId);
+        }
+      });
+
+      if (window.GeometrySim) {
+        GeometrySim.init();
+        // Support ?bai=6 or ?mode=quads in URL
+        const params = new URLSearchParams(window.location.search);
+        const bai = parseInt(params.get('bai'), 10);
+        if (bai >= 1 && bai <= 12) GeometrySim.selectProblem(bai);
+        const mode = params.get('mode');
+        if (mode && ['problems', 'quads', 'tools'].includes(mode)) {
+          GeometrySim.switchMode(mode);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

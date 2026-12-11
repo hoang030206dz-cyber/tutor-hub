@@ -1037,6 +1037,25 @@ const GeometrySim = {
     if (window.lucide) lucide.createIcons();
   },
 
+  copyParentLink() {
+    const isPublicWeb = window.location.protocol.startsWith('http') && !window.location.hostname.includes('localhost') && !window.location.hostname.startsWith('127.0.0.') && !window.location.hostname.startsWith('192.168.');
+    const baseUrl = isPublicWeb
+      ? window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1)
+      : 'https://hoang030206dz-cyber.github.io/tutor-hub/';
+    const url = `${baseUrl}hinh-hoc-8.html?bai=${this.currentProblemId}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => {
+        if (typeof showToast === 'function') {
+          showToast(`✅ Đã copy link gửi phụ huynh: ${url}`, 'success');
+        } else {
+          alert(`Đã copy link:\n${url}`);
+        }
+      });
+    } else {
+      prompt('Copy link bên dưới gửi cho phụ huynh:', url);
+    }
+  },
+
   cacheElements() {
     this.els = {
       canvas: document.getElementById('gs-canvas'),

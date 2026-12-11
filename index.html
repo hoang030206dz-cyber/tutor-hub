@@ -786,8 +786,12 @@
             </div>
           </div>
 
-          <!-- Mode Switcher -->
+          <!-- Mode Switcher & Share Button -->
           <div class="flex items-center gap-1.5 flex-wrap">
+            <button onclick="GeometrySim.copyParentLink()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-all cursor-pointer flex items-center gap-1.5" title="Copy link riêng phần Mô Phỏng Hình Học để gửi cho phụ huynh / học sinh">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+              <span>Copy Link Gửi Phụ Huynh</span>
+            </button>
             <button onclick="GeometrySim.switchMode('problems')" data-mode="problems" class="gs-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-xs transition-all cursor-pointer flex items-center gap-1.5">
               <i data-lucide="compass" class="w-3.5 h-3.5"></i>
               <span>Mô Phỏng Bài 1–12</span>
